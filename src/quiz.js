@@ -177,6 +177,7 @@ async function loadQuiz() {
             progress.appendChild(segment);
         }
 
+        // Screen readers announce the progress as "Question 2 of 5".
         progress.setAttribute("aria-valuemax", String(total));
         progress.setAttribute("aria-valuenow", String(questionNumber));
         progress.setAttribute("aria-valuetext",

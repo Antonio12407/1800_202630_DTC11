@@ -12,6 +12,7 @@ import { copyToClipboard } from "/src/clipboard.js";
 import { getCompletedQuizCount, getPerfectQuizCount } from "/src/quizHistory.js";
 import { getBadges, renderBadges } from "/src/badges.js";
 
+// Profile page elements, filled in once the user's data loads.
 const nameEl = document.getElementById("profile-name");
 const quizCountEl = document.getElementById("profile-quiz-count");
 const emailEl = document.getElementById("profile-email");
@@ -103,6 +104,7 @@ onAuthReady(async function (user) {
     completed = await getCompletedQuizCount(user);
     quizCountEl.textContent = completed;
   } catch (error) {
+    // Show a dash rather than a wrong number if the count can't load.
     console.error("Could not load quiz count:", error);
     quizCountEl.textContent = "–";
   }

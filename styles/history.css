@@ -156,6 +156,7 @@ main.history-container {
   margin: 0.25rem 0 0;
 }
 
+/* List of answers on the quiz result page (no bullets or indent) */
 #answer-list {
   list-style: none;
   padding: 0;
