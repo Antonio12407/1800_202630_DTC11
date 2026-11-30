@@ -5,9 +5,6 @@
 // Starter code provided for students to use and adapt.
 // Manages the login/signup form behaviour and redirects.
 // -------------------------------------------------------------
-
-import 'bootstrap/dist/css/bootstrap.min.css';
-import 'bootstrap';
 import {
     loginUser,
     signupUser,

@@ -8,7 +8,7 @@
 // Progress is saved by quizProgress.js once at least one question has
 // been answered (the answers are in the URL: answer1, answer2, ...),
 // so the pop-up only appears then. On the home page, Start Quiz then
-// says "Continue Quiz" (continueQuiz.js).
+// says "Continue Quiz" (main.js).
 //
 // Browsers don't allow custom pop-ups when closing the tab or pressing
 // Back, so this covers leaving through the navbar.

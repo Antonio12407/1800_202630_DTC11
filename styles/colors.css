@@ -4,7 +4,7 @@
    iPhone, iPad and Mac. Other devices use their own system font
    (Segoe UI on Windows, Roboto on Android).
    `html:root` / `html body` are slightly stronger than Bootstrap's own
-   rules, because some pages load Bootstrap's CSS again from JS. */
+   rules, because rules, so the font wins whatever order the stylesheets load in. */
 html:root {
     --app-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
         system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;

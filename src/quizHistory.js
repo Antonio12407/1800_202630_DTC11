@@ -100,7 +100,6 @@ export async function getQuizHistory(user) {
       score: data.score,
       total: data.total,
       percentage: data.percentage,
-      answers: data.answers || [], // older entries were saved without answers
       completedDate: data.completedDate,
       completedAt: data.completedAt ? data.completedAt.toDate() : null,
     };
