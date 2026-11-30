@@ -23,7 +23,7 @@ onAuthReady(async function (user) {
       if (saved && saved.date === getTodayDate() && saved.query) {
         location.replace("quiz.html?" + saved.query);
       }
-    } else if (!query.includes("review=true")) {
+    } else {
       // The user is on a question: remember it.
       await setDoc(
         userRef,

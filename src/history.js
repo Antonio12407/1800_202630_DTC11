@@ -35,11 +35,13 @@ function renderEntry(entry) {
   const score = document.createElement("div");
   score.className = "history-score";
   score.textContent = entry.score + " / " + entry.total + " correct";
+  // "View breakdown" label, so people know the card opens.
   const cta = document.createElement("div");
   cta.className = "history-cta";
   cta.textContent = "View breakdown";
   info.append(date, score, cta);
 
+  // Right side of the card: the percentage, then a › chevron.
   const side = document.createElement("div");
   side.className = "history-side";
 
@@ -47,10 +49,12 @@ function renderEntry(entry) {
   badge.className = "history-percent";
   badge.textContent = entry.percentage + "%";
 
+  // Decorative arrow (hidden from screen readers; the link says enough).
   const chevron = document.createElement("i");
   chevron.className = "bi bi-chevron-right history-chevron";
   chevron.setAttribute("aria-hidden", "true");
 
+  // Put the pieces together: <li><a> info | % › </a></li>
   side.append(badge, chevron);
   link.append(info, side);
   item.appendChild(link);

@@ -36,6 +36,8 @@ export async function saveQuizResult(user, { quizId, score, total, answers = [] 
     score: score,
     total: total,
     percentage: total > 0 ? Math.round((score / total) * 100) : 0,
+    // Each answer the user picked, with the correct answer and whether
+    // they got it right (shown later on the quiz result page).
     answers: answers.map(function (answer) {
       return {
         questionNumber: answer.questionNumber,
@@ -53,6 +55,8 @@ export async function saveQuizResult(user, { quizId, score, total, answers = [] 
   return true;
 }
 
+// How many quizzes the user has completed (one history entry per quiz).
+// Asks Firestore for just the count, without downloading every entry.
 export async function getCompletedQuizCount(user) {
   if (!user) {
     throw new Error("Please sign in first.");
@@ -96,7 +100,6 @@ export async function getQuizHistory(user) {
       score: data.score,
       total: data.total,
       percentage: data.percentage,
-      answers: data.answers || [], // older entries were saved without answers
       completedDate: data.completedDate,
       completedAt: data.completedAt ? data.completedAt.toDate() : null,
     };

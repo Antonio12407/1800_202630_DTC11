@@ -40,14 +40,11 @@
 
     <section class="question-container" aria-labelledby="question-title">
 
-      <!-- Progress Bar -->
-      <p id="progress-label" class="d-none small text-secondary mb-2">
-        Loading...
-      </p>
-
-      <div id="quiz-progress" class="progress mb-4" role="progressbar" aria-label="Quiz progress" aria-valuenow="0"
-        aria-valuemin="0" aria-valuemax="100">
-        <div id="progress-bar" class="progress-bar bg-secondary" style="width: 0%"></div>
+      <!-- Progress: one segment per question + "2 / 5" (filled in by quiz.js) -->
+      <div class="quiz-progress-row mb-4">
+        <div id="quiz-progress" class="quiz-progress" role="progressbar" aria-label="Quiz progress"
+          aria-valuemin="1" aria-valuemax="1" aria-valuenow="1"></div>
+        <span id="progress-label" class="quiz-progress-count" aria-hidden="true"></span>
       </div>
 
       <!-- Question heading and zoom controls -->
@@ -111,6 +108,8 @@
   <script type="module" src="./src/quiz.js"></script>
   <script type="module" src="./src/quizProgress.js"></script>
   <script type="module" src="./src/zoomTool.js"></script>
+  <!-- "Your progress is saved" pop-up when leaving mid-quiz via the navbar -->
+  <script type="module" src="./src/quizExitNotice.js"></script>
 </body>
 
 </html>

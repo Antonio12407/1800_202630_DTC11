@@ -163,22 +163,28 @@ async function loadQuiz() {
             });
         });
 
-        // Calculate the quiz progress.
-        const percentage = Math.round(
-            ((questionNumber - 1) / questions.length) * 100
-        );
+        // Display the quiz progress as "2 / 5" with one segment per
+        // question: done (answered), current, and upcoming.
+        const total = questions.length;
+        const progress = document.getElementById("quiz-progress");
 
-        // Display the current progress.
+        progress.replaceChildren();
+        for (let number = 1; number <= total; number++) {
+            const segment = document.createElement("span");
+            segment.className = "quiz-progress-segment " +
+                (number < questionNumber ? "done"
+                    : number === questionNumber ? "current" : "upcoming");
+            progress.appendChild(segment);
+        }
+
+        // Screen readers announce the progress as "Question 2 of 5".
+        progress.setAttribute("aria-valuemax", String(total));
+        progress.setAttribute("aria-valuenow", String(questionNumber));
+        progress.setAttribute("aria-valuetext",
+            "Question " + questionNumber + " of " + total);
+
         document.getElementById("progress-label").textContent =
-            "Question " + questionNumber + " of " + questions.length;
-
-        document.getElementById("quiz-progress")
-            .setAttribute("aria-valuenow", percentage);
-
-        const progressBar = document.getElementById("progress-bar");
-
-        progressBar.style.width = percentage + "%";
-        progressBar.textContent = percentage + "%";
+            questionNumber + " / " + total;
 
     } catch (error) {
         console.error("Error loading quiz:", error);
