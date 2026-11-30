@@ -9,9 +9,7 @@ const MAX = 2.0; // 200%
 const STEP = 0.1; // 10%
 
 // Get the question text, zoom buttons and percentage label.
-const textElements = document.querySelectorAll(
-  "#question-source, #question-description, #question-prompt"
-);
+const textElements = document.querySelectorAll("#question-description");
 const zoomIn = document.getElementById("zoom-in-btn");
 const zoomOut = document.getElementById("zoom-out-btn");
 const label = document.getElementById("zoom-label");
