@@ -1,6 +1,3 @@
-import 'bootstrap/dist/css/bootstrap.min.css';
-import 'bootstrap';
-
 // --------------------------------------
 // Show today's date, e.g. "November 3, 2026"
 // --------------------------------------
