@@ -41,7 +41,8 @@ async function loadStreak(user) {
   return {
     userRef: userRef,
     currentStreak: data.currentStreak || 0,
-    lastQuizDate: data.lastQuizDate || ""
+    lastQuizDate: data.lastQuizDate || "",
+    quizProgress: data.quizProgress || null // saved by quizProgress.js
   };
 }
 
@@ -71,9 +72,10 @@ export async function recordQuizCompletion(user) {
 
 // Called when the dashboard (or a quiz page) loads.
 // Resets and saves the streak if a full calendar day was missed.
-// Returns the streak to display and whether today's quiz is done.
+// Returns the streak to display, whether today's quiz is done, and
+// whether today's quiz was started but not finished (Continue Quiz).
 export async function getStreakData(user) {
-  const { userRef, currentStreak, lastQuizDate } = await loadStreak(user);
+  const { userRef, currentStreak, lastQuizDate, quizProgress } = await loadStreak(user);
   const today = getTodayDate();
 
   // The streak is only alive if the last quiz was today or yesterday.
@@ -92,13 +94,18 @@ export async function getStreakData(user) {
     }
   }
 
+  const completedToday = lastQuizDate === today;
+
   return {
     currentStreak: missedDay ? 0 : currentStreak,
-    completedToday: lastQuizDate === today
+    completedToday: completedToday,
+    quizInProgress: !completedToday && Boolean(
+      quizProgress && quizProgress.date === today && quizProgress.query
+    )
   };
 }
 
-// Called by the quiz pages (quiz, answer, review) once Firebase reports
+// Called by the quiz page once Firebase reports
 // the user. Enforces one quiz per day using the saved completion date,
 // so it can't be skipped by opening a quiz page directly, in a new tab,
 // or on another device.

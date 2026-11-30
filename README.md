@@ -69,14 +69,12 @@ Once the application is running:
 │   ├── authentication.js       # Sign-up, login, logout, user document setup
 │   ├── badges.js               # Badge definitions and progress
 │   ├── clipboard.js            # "Copied to clipboard!" pop-up
-│   ├── continueQuiz.js         # Start Quiz / Continue Quiz button
 │   ├── date.js                 # Current date display
 │   ├── firebaseConfig.js       # Firebase setup (reads values from .env)
 │   ├── history.js              # Quiz history page
-│   ├── historyButton.js        # Quiz History button
 │   ├── historyDetail.js        # Detailed breakdown of a past quiz
 │   ├── loginSignup.js          # Login and sign-up forms
-│   ├── main.js                 # Home page
+│   ├── main.js                 # Home page (streak, Start / Continue Quiz, Quiz History)
 │   ├── profile.js              # Profile page
 │   ├── progress.js             # Progress screen (streak and badges)
 │   ├── quiz.js                 # Quiz page
