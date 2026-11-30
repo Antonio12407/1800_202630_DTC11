@@ -7,6 +7,7 @@
 import { resultsReady } from "./results.js";
 import { copyToClipboard } from "./clipboard.js";
 
+// The "Share results" button on results.html.
 const shareBtn = document.getElementById("share-score");
 
 // Wait for the quiz results to finish loading.

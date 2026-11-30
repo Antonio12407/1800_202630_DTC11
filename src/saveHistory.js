@@ -39,13 +39,19 @@ onAuthReady(async function (user) {
   }
 });
 
+// Longest Continue will wait for the save before moving on anyway.
 const MAX_WAIT_MS = 4000;
 
+// Continue: wait until this quiz is saved (so the progress screen
+// counts it), then go to the progress screen.
 continueLink?.addEventListener("click", async function (event) {
   event.preventDefault();
+
+  // Show that something is happening, and block a second click.
   continueLink.setAttribute("aria-disabled", "true");
   continueLink.textContent = "Saving...";
 
+  // Whichever comes first: the save finishing, or the time limit.
   await Promise.race([
     saveDone,
     new Promise(function (resolve) {

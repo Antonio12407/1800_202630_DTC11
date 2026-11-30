@@ -95,6 +95,8 @@ class SiteNavbar extends HTMLElement {
         const profileLinks = this.querySelectorAll(".profile-link"); // desktop + mobile
 
         onAuthReady(function (user) {
+            // Logged in: Profile opens the profile page.
+            // Logged out: Profile opens the login page instead.
             profileLinks.forEach(function (link) {
                 link.href = user ? "profile.html" : "login.html";
             });
