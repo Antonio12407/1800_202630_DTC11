@@ -9,9 +9,11 @@
 // -------------------------------------------------------------
 
 import { onAuthReady } from "/src/authentication.js";
+import { getStreakData } from "/src/streak.js";
 
-// If you have custom global styles, import them as well:
-// import '../styles/style.css';
+const nameEl = document.getElementById("name-goes-here");
+const streakEl = document.getElementById("streak-count");
+const startBtn = document.getElementById("start-quiz");
 
 // Keep Start Quiz disabled until the saved completion date is checked.
 startBtn.disabled = true;
