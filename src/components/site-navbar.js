@@ -1,4 +1,8 @@
 import { onAuthReady } from "/src/authentication.js";  // Our function to get authenticated user
+// Import the logo so Vite copies it into the build and gives us its
+// final URL. A plain "./images/..." path inside this JS string isn't
+// seen by Vite, so the logo was missing on the hosted site.
+import logoUrl from "/images/quagga_logo.png";
 
 // Which navbar tab each page belongs to (page filename without ".html").
 // "" is the site root ("/"), which serves index.html.
@@ -32,7 +36,7 @@ class SiteNavbar extends HTMLElement {
                 <!-- Left side: logo + app name, then Home -->
                 <div class="d-flex align-items-center gap-4">
                     <a class="navbar-brand d-flex align-items-center gap-3 m-0" href="#">
-                        <img src="./images/quagga_logo.png" alt="Quaggle logo" width="80" height="62">
+                        <img src="${logoUrl}" alt="Quaggle logo" width="80" height="62">
                         <span class="fw-bold"
                             style="font-family: 'Bricolage Grotesque', Helvetica, sans-serif; font-size: 34px; letter-spacing: -1px;">Quaggle</span>
                     </a>
