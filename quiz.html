@@ -9,25 +9,22 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-  <!-- Bootstrap CSS -->
+  <!-- Bootstrap CSS and icons -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-  <!-- Bootstrap Icons -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
 
-  <!-- Google fonts API -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap"
     rel="stylesheet" />
 
-  <!-- Color CSS stylesheet -->
+  <!-- Shared colors and quiz page styles -->
   <link href="styles/colors.css" rel="stylesheet" />
-  <!-- Quiz page styles (question area, answer buttons, zoom, phone layout) -->
   <link href="styles/quiz.css" rel="stylesheet" />
 
-  <!-- Web Components for shared navbar and footer layout -->
+  <!-- Shared navigation component -->
   <script type="module" src="/src/components/site-navbar.js"></script>
-
 
   <!-- Browser tab icon -->
   <link rel="icon" type="image/png" href="/images/tablogo.png" />
@@ -38,16 +35,17 @@
 
   <main class="container quiz-container px-0 my-4 shadow-sm">
 
+    <!-- Question section -->
     <section class="question-container" aria-labelledby="question-title">
 
-      <!-- Progress: one segment per question + "2 / 5" (filled in by quiz.js) -->
+      <!-- Segmented progress bar and current question count -->
       <div class="quiz-progress-row mb-4">
-        <div id="quiz-progress" class="quiz-progress" role="progressbar" aria-label="Quiz progress"
-          aria-valuemin="1" aria-valuemax="1" aria-valuenow="1"></div>
+        <div id="quiz-progress" class="quiz-progress" role="progressbar" aria-label="Quiz progress" aria-valuemin="1"
+          aria-valuemax="1" aria-valuenow="1"></div>
         <span id="progress-label" class="quiz-progress-count" aria-hidden="true"></span>
       </div>
 
-      <!-- Question heading and zoom controls -->
+      <!-- Question heading and text zoom controls -->
       <div class="d-flex align-items-center justify-content-between gap-3 mb-3">
         <h1 id="question-title" class="mb-0">Loading question...</h1>
 
@@ -66,20 +64,17 @@
         </div>
       </div>
 
-      <p id="question-source" class="text-break"></p>
-
+      <!-- Question content populated by quiz.js -->
       <div class="clearfix">
         <!-- Only shown when a question has an image -->
         <div class="image-placeholder" role="img" aria-label="Question image" hidden></div>
 
-        <p id="question-description"></p>
-
-        <p id="question-prompt" class="mb-0"></p>
+        <p id="question-description" class="mb-0"></p>
       </div>
 
     </section>
 
-    <!-- Answer choices -->
+    <!-- Separate answer section with two columns on desktop and one on mobile -->
     <section class="answer-choices" aria-label="Answer choices">
       <div class="row g-3">
         <div class="col-12 col-md-6">
@@ -102,13 +97,15 @@
 
   </main>
 
-  <!-- SweetAlert2 popup library (answer breakdown after each question) -->
+  <!-- SweetAlert2 library for answer feedback popups -->
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
+  <!-- Quiz functionality, progress tracking and text zoom -->
   <script type="module" src="./src/quiz.js"></script>
   <script type="module" src="./src/quizProgress.js"></script>
   <script type="module" src="./src/zoomTool.js"></script>
-  <!-- "Your progress is saved" pop-up when leaving mid-quiz via the navbar -->
+
+  <!-- Notify users that their progress is saved when leaving mid-quiz -->
   <script type="module" src="./src/quizExitNotice.js"></script>
 </body>
 

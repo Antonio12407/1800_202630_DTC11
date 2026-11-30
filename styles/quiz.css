@@ -1,8 +1,4 @@
-body {
-    background-color: #FAF5EE !important;
-    color: #3E2415;
-}
-
+/* Main quiz card */
 .quiz-container {
     background-color: #FAF5EE;
     width: calc(100% - 32px);
@@ -14,6 +10,7 @@ body {
     box-shadow: 0 8px 24px rgba(62, 36, 21, 0.08);
 }
 
+/* Question background, spacing and text */
 .question-container {
     background-color: #E9DCCB;
     padding: 32px 32px 12px !important;
@@ -26,6 +23,7 @@ body {
     font-weight: 700;
 }
 
+/* Text zoom controls */
 .quiz-zoom-controls {
     flex-shrink: 0;
 }
@@ -50,12 +48,11 @@ body {
     border-color: #6B4226;
 }
 
+/* Highlight zoom buttons during keyboard navigation */
 .quiz-zoom-btn:focus-visible {
     outline: 3px solid #8A5A3A;
     outline-offset: 3px;
 }
-
-
 
 .quiz-zoom-label {
     min-width: 48px;
@@ -64,6 +61,7 @@ body {
     color: #6B4226;
 }
 
+/* Display question images on the right with text wrapping around them */
 .image-placeholder {
     width: 40%;
     max-width: 280px;
@@ -75,11 +73,13 @@ body {
     border-radius: 16px;
 }
 
+/* Keep the answer section visually separate from the question */
 .quiz-container>section:last-child {
     background-color: #FAF5EE !important;
     padding: 28px !important;
 }
 
+/* Multiple-choice answer buttons */
 .answer-button {
     background-color: #3E2415;
     color: #fff;
@@ -93,6 +93,7 @@ body {
     transition: background-color 0.2s, color 0.2s;
 }
 
+/* Answer button hover and keyboard focus states */
 .answer-button:hover,
 .answer-button:focus-visible {
     background-color: #E9DCCB;
@@ -105,33 +106,28 @@ body {
     outline-offset: 3px;
 }
 
+/* Visual feedback when an answer button is pressed */
 .answer-button:active {
     background-color: #6B4226 !important;
     color: #fff !important;
     border-color: #6B4226 !important;
 }
 
-.quiz-container .text-secondary {
-    color: #6B4226 !important;
-}
-
-/* Quiz progress: one rounded segment per question, then "2 / 5".
-   Done = dark brown, current = light brown, upcoming = beige. */
-/* Segments on the left, "2 / 5" pill on the right */
+/* Segmented progress bar with the question count on the right */
 .quiz-progress-row {
     display: flex;
     align-items: center;
     gap: 0.75rem;
 }
 
-/* The row of segments takes up all the space left of the pill */
+/* Fill the available space beside the question count */
 .quiz-progress {
     flex: 1;
     display: flex;
     gap: 6px;
 }
 
-/* One rounded segment per question, all the same width */
+/* Create one equally sized rounded segment per question */
 .quiz-progress-segment {
     flex: 1;
     height: 12px;
@@ -139,24 +135,23 @@ body {
     transition: background-color 0.25s ease;
 }
 
-/* Questions already answered */
+/* Completed questions */
 .quiz-progress-segment.done {
     background-color: #3E2415;
 }
 
-/* The question on screen now */
+/* Current question */
 .quiz-progress-segment.current {
     background-color: #8A5A3A;
 }
 
-/* Questions still to come: cream with a soft outline */
+/* Upcoming questions */
 .quiz-progress-segment.upcoming {
     background-color: #FAF5EE;
     box-shadow: inset 0 0 0 2px #C9B49B;
 }
 
-/* The "2 / 5" count pill. tabular-nums keeps the digits the same
-   width so the pill doesn't change size between questions. */
+/* Display the question count with consistent digit widths */
 .quiz-progress-count {
     flex-shrink: 0;
     min-width: 3.5rem;
@@ -170,9 +165,10 @@ body {
     font-variant-numeric: tabular-nums;
 }
 
+/* Adjust the quiz layout for smaller screens */
 @media (max-width: 575.98px) {
 
-    /* Phones: fill the whole screen edge to edge, no card frame. */
+    /* Fill the screen edge to edge without the card frame */
     .quiz-container {
         width: 100%;
         max-width: none;
@@ -182,6 +178,7 @@ body {
         box-shadow: none !important;
     }
 
+    /* Reduce question spacing and text size on mobile */
     .question-container {
         padding: 20px !important;
         font-size: 1rem;
@@ -201,11 +198,10 @@ body {
         border-radius: 12px;
     }
 
+    /* Reduce spacing around the answer choices */
     .quiz-container>section:last-child {
         padding: 20px !important;
     }
-
-
 
     .answer-button {
         min-height: 65px;
@@ -214,10 +210,12 @@ body {
     }
 }
 
+/* Leave space for the desktop navigation bar */
 body {
     padding-top: 105px;
 }
 
+/* Leave space for the bottom navigation bar on mobile */
 @media (max-width: 768px) {
     body {
         padding-top: 0;
