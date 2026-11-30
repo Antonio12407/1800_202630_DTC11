@@ -1,6 +1,6 @@
 import { db } from "./firebaseConfig.js";
 import { onAuthReady, authErrorMessage, logoutUser } from "./authentication.js";
-import { doc, getDoc, updateDoc } from "firebase/firestore";
+import { doc, getDoc, setDoc } from "firebase/firestore";
 import { updateProfile } from "firebase/auth";
 
 let currentUser = null;
@@ -13,12 +13,19 @@ onAuthReady(async function (user) {
   }
 
   currentUser = user;
+  const nameInput = document.getElementById("nameInput");
 
-  const userDoc = await getDoc(doc(db, "users", user.uid));
-  const data = userDoc.data() || {};
+  // Show the login name straight away, then the saved name if there is one.
+  nameInput.value = user.displayName || "";
 
-  document.getElementById("nameInput").value =
-    data.name || user.displayName || "";
+  try {
+    const userDoc = await getDoc(doc(db, "users", user.uid));
+    const data = userDoc.data() || {};
+    if (data.name) nameInput.value = data.name;
+  } catch (error) {
+    console.error("Could not load profile:", error);
+    showMessage("Couldn't load your profile. Please refresh and try again.", true);
+  }
 });
 
 function enableEdit() {
@@ -53,8 +60,9 @@ async function saveProfile(event) {
   try {
     await updateProfile(currentUser, { displayName: newName });
 
-    // ...and on the user's Firestore document.
-    await updateDoc(doc(db, "users", currentUser.uid), { name: newName });
+    // ...and on the user's Firestore document. merge: true also works
+    // if the document doesn't exist yet (updateDoc would fail there).
+    await setDoc(doc(db, "users", currentUser.uid), { name: newName }, { merge: true });
 
     // Lock the form again and show a confirmation
     document.getElementById("nameInput").disabled = true;

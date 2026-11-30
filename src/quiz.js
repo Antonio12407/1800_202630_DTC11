@@ -49,28 +49,16 @@ async function loadQuiz() {
         document.getElementById("question-description").textContent =
             question.details;
 
-        // Hide unused fields.
-        document.getElementById("question-source").hidden = true;
-        document.getElementById("question-prompt").hidden = true;
-
         // Display an image only if the question has one
         // (the box is hidden by default in quiz.html).
         const questionImage = document.querySelector(".image-placeholder");
 
-        if (questionImage) {
-            if (question.img) {
-                if (questionImage.tagName === "IMG") {
-                    questionImage.src = question.img;
-                } else {
-                    questionImage.style.backgroundImage =
-                        "url('" + question.img + "')";
-                    questionImage.style.backgroundSize = "cover";
-                    questionImage.style.backgroundPosition = "center";
-                }
-
-                questionImage.hidden = false;
-                questionImage.style.display = "";
-            }
+        if (questionImage && question.img) {
+            questionImage.style.backgroundImage =
+                "url('" + question.img + "')";
+            questionImage.style.backgroundSize = "cover";
+            questionImage.style.backgroundPosition = "center";
+            questionImage.hidden = false;
         }
 
         // Display the four multiple-choice answers.
