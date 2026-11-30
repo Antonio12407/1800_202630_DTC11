@@ -115,16 +115,51 @@ body {
     color: #6B4226 !important;
 }
 
-.progress {
-    height: 24px;
-    border: 2px solid #8A5A3A;
-    border-radius: 20px;
-    background-color: #E9DCCB;
+/* Quiz progress: one rounded segment per question, then "2 / 5".
+   Done = dark brown, current = light brown, upcoming = beige. */
+.quiz-progress-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
 }
 
-.progress-bar {
-    background-color: #6B4226 !important;
-    color: #fff;
+.quiz-progress {
+    flex: 1;
+    display: flex;
+    gap: 6px;
+}
+
+.quiz-progress-segment {
+    flex: 1;
+    height: 12px;
+    border-radius: 999px;
+    transition: background-color 0.25s ease;
+}
+
+.quiz-progress-segment.done {
+    background-color: #3E2415;
+}
+
+.quiz-progress-segment.current {
+    background-color: #8A5A3A;
+}
+
+.quiz-progress-segment.upcoming {
+    background-color: #FAF5EE;
+    box-shadow: inset 0 0 0 2px #C9B49B;
+}
+
+.quiz-progress-count {
+    flex-shrink: 0;
+    min-width: 3.5rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background-color: #3E2415;
+    color: #FFFFFF;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
 }
 
 @media (max-width: 575.98px) {
