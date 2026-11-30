@@ -6,11 +6,14 @@
 import { resultsReady } from "./results.js";
 import { copyToClipboard } from "./clipboard.js";
 
+// The "Share results" button on results.html.
 const shareBtn = document.getElementById("share-score");
 
+// Wait until results.js has scored the quiz (null if it couldn't).
 const result = await resultsReady;
 
 if (result) {
+  // There's a score to share, so turn the button on.
   shareBtn.disabled = false;
 
   shareBtn.addEventListener("click", async function () {

@@ -40,10 +40,13 @@ const BADGES = [
 // `current` is capped at the goal (e.g. 5 quizzes shows as 3 / 3).
 export function getBadges(stats) {
   return BADGES.map(function (badge) {
+    // The user's number for this badge's stat (e.g. quizzes completed).
     const value = Number(stats[badge.stat]) || 0;
     return {
       ...badge,
+      // Progress shown as "current / goal", never past the goal.
       current: Math.min(value, badge.goal),
+      // Earned once the stat reaches the goal.
       earned: value >= badge.goal,
     };
   });
