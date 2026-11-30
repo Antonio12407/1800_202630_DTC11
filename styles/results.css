@@ -1,12 +1,4 @@
-/* Results Page */
-
-body {
-    background-color: #FAF5EE;
-    color: #3E2415;
-}
-
-/* Main Container */
-
+/* Main results card */
 .results-container {
     width: calc(100% - 32px);
     max-width: 960px;
@@ -17,8 +9,7 @@ body {
     box-shadow: 0 8px 24px rgba(62, 36, 21, 0.08);
 }
 
-/* Header */
-
+/* Results heading and introductory text */
 .results-header {
     background-color: #E9DCCB;
     padding: 32px;
@@ -37,8 +28,7 @@ body {
     font-size: 1.1rem;
 }
 
-/* Results Content */
-
+/* Results content and score summary layout */
 .results-content {
     background-color: #FAF5EE;
     padding: 32px;
@@ -50,8 +40,7 @@ body {
     margin-bottom: 24px;
 }
 
-/* Score Cards */
-
+/* Score cards */
 .results-card {
     flex: 1;
     background-color: #E9DCCB;
@@ -75,16 +64,14 @@ body {
     margin: 0;
 }
 
-/* Status Message */
-
+/* Results status message */
 #status {
     text-align: center;
     color: #6B4226;
     margin-bottom: 20px;
 }
 
-/* Dashboard Button */
-
+/* Dashboard and share buttons */
 .back-button {
     display: block;
     width: 100%;
@@ -100,6 +87,7 @@ body {
     transition: background-color 0.2s, color 0.2s;
 }
 
+/* Button hover and keyboard focus states */
 .back-button:hover,
 .back-button:focus-visible {
     background-color: #E9DCCB;
@@ -112,7 +100,7 @@ body {
     outline-offset: 3px;
 }
 
-/* Share button while the score is still loading */
+/* Disabled share button while the score is loading */
 .back-button:disabled,
 .back-button:disabled:hover {
     background-color: #3E2415;
@@ -122,11 +110,10 @@ body {
     cursor: not-allowed;
 }
 
-/* Mobile Responsiveness */
-
+/* Adjust the results layout for smaller screens */
 @media (max-width: 575.98px) {
 
-    /* Phones: fill the whole screen edge to edge, no card frame. */
+    /* Fill the screen edge to edge without the card frame */
     .results-container {
         width: 100%;
         margin: 0;
@@ -144,6 +131,7 @@ body {
         font-size: 1.8rem;
     }
 
+    /* Stack the score cards vertically on mobile */
     .results-summary {
         flex-direction: column;
         gap: 16px;
