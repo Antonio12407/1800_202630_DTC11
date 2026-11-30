@@ -4,7 +4,7 @@
 // the quiz in Firestore and displays the result.
 //
 // The selected answers come from the URL (answer1, answer2, ... set by
-// quiz.js), or from sessionStorage as a fallback.
+// quiz.js).
 //
 // Exports `resultsReady`, a promise for the scored result, so
 // saveHistory.js can store exactly what was shown (including the
@@ -17,8 +17,7 @@ const parameters = new URLSearchParams(window.location.search);
 
 // The answer the user picked for a question, e.g. "B. The address ...", or null.
 function getSelectedAnswer(questionNumber) {
-    return parameters.get("answer" + questionNumber) ||
-        sessionStorage.getItem("question" + questionNumber + "Answer");
+    return parameters.get("answer" + questionNumber);
 }
 
 // Resolves with { quizId, score, total, answers } once the result
