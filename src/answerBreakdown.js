@@ -14,6 +14,9 @@
 // -------------------------------------------------------------
 
 // Make text safe to put inside the pop-up's HTML.
+// The pop-up is built from an HTML string, so text containing < or &
+// could break the layout (or run code). Setting it as textContent and
+// reading innerHTML back turns e.g. "<b>" into "&lt;b&gt;", shown as-is.
 function escapeHtml(text) {
   const div = document.createElement("div");
   div.textContent = text;
@@ -23,16 +26,22 @@ function escapeHtml(text) {
 // The explanation line for one option letter, without the "A) " prefix,
 // or null if the explanation isn't written one line per option.
 function explanationFor(explanation, letter) {
+  // Split the explanation into lines (\r?\n handles Windows and Mac/Linux
+  // line breaks). String(... || "") copes with a missing explanation.
   const lines = String(explanation || "").split(/\r?\n/);
+  // Find the line that starts with e.g. "B)".
   const line = lines.find(function (text) {
     return text.trim().toUpperCase().startsWith(letter + ")");
   });
+  // Cut off the "B)" (2 characters) and any spaces after it.
   return line ? line.trim().slice(2).trim() : null;
 }
 
 // Drop a leading "Correct." / "Wrong." from a line, since the pop-up's
 // title already says it.
 function withoutVerdict(text) {
+  // ^ = start of the line, \s* = any spaces after the full stop,
+  // i = upper or lower case.
   return text.replace(/^(Correct|Wrong)\.\s*/i, "");
 }
 
@@ -42,11 +51,17 @@ function withoutVerdict(text) {
 //   isLastQuestion: changes the button label
 // Resolves when the user closes the pop-up.
 export async function showAnswerBreakdown(question, selectedLetter, isLastQuestion) {
+  // The correct letter from Firestore, tidied up (" b " -> "B").
   const correctLetter = String(question.answer || "").trim().toUpperCase();
   const isCorrect = selectedLetter === correctLetter;
 
+  // The explanation line for the picked option and for the correct one
+  // (null if the question uses a single plain explanation instead).
   const pickedWhy = explanationFor(question.explanation, selectedLetter);
   const correctWhy = explanationFor(question.explanation, correctLetter);
+
+  // The pop-up's text, built up as HTML below. question.M_C holds the
+  // option texts, e.g. question.M_C["B"] = "The address ends in .co".
 
   let html = "";
 

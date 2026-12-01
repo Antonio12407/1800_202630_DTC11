@@ -57,6 +57,9 @@ export async function saveQuizResult(user, { quizId, score, total, answers = [] 
 
 // How many quizzes the user has completed (one history entry per quiz).
 // Asks Firestore for just the count, without downloading every entry.
+// getCountFromServer is cheaper and faster than getDocs here: Firestore
+// counts the documents itself and sends back a single number.
+// Used by the profile page and the progress screen (for the badges).
 export async function getCompletedQuizCount(user) {
   if (!user) {
     throw new Error("Please sign in first.");
@@ -68,6 +71,9 @@ export async function getCompletedQuizCount(user) {
   return snapshot.data().count;
 }
 
+// How many of those quizzes were scored 100% (for the "Perfect Score"
+// badge). Same idea as above, but where(...) only counts the history
+// entries whose percentage is exactly 100.
 export async function getPerfectQuizCount(user) {
   if (!user) {
     throw new Error("Please sign in first.");
