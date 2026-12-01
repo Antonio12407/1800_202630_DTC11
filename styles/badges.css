@@ -1,9 +1,14 @@
+/* Badge circles (badges.js, profile page and progress page).
+   Earned badges are filled brown; locked badges are dashed and greyed. */
+
+/* One badge: circle on top, name and status underneath */
 .badge-item {
     height: 100%;
     display: flex;
     flex-direction: column;
 }
 
+/* The round icon holder */
 .badge-circle {
     width: 4rem;
     height: 4rem;
@@ -15,17 +20,20 @@
     font-size: 1.75rem;
 }
 
+/* Earned: solid brown circle with a light icon */
 .badge-item.earned .badge-circle {
     background-color: #6B4226;
     color: #FAF5EE;
 }
 
+/* Locked: pale circle with a dashed outline */
 .badge-item.locked .badge-circle {
     background-color: #E9DCCB;
     color: #8A5A3A;
     border: 2px dashed #8A5A3A;
 }
 
+/* Text lines share the same tight spacing */
 .badge-name,
 .badge-description,
 .badge-status {
@@ -44,6 +52,7 @@
     color: #5c4a3d;
 }
 
+/* "Earned" / "Locked" label, pushed to the bottom so labels line up */
 .badge-status {
     margin-top: auto;
     padding-top: 0.25rem;
@@ -51,10 +60,12 @@
     font-weight: 600;
 }
 
+/* Earned badges show a green status */
 .badge-item.earned .badge-status {
     color: #1f6b3a;
 }
 
+/* Locked badges use a muted colour so they look inactive */
 .badge-item.locked .badge-status,
 .badge-item.locked .badge-name {
     color: #5c4a3d;
