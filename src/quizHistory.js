@@ -1,3 +1,10 @@
+// src/quizHistory.js
+// -------------------------------------------------------------
+// Quiz history, stored in Firestore (not in the browser):
+//   users/{uid}/quizHistory/{YYYY-MM-DD_quizId}
+// Each entry holds the score, the date, and every answer the user picked.
+// -------------------------------------------------------------
+
 import { db } from "./firebaseConfig.js";
 import {
   collection,
@@ -13,6 +20,9 @@ import {
 } from "firebase/firestore";
 import { getTodayDate } from "./streak.js";
 
+// Save one finished quiz. The id is "date_quizId", so saving the same
+// quiz twice on one day can't create a duplicate.
+// Returns true if saved, false if it was already saved.
 export async function saveQuizResult(user, { quizId, score, total, answers = [] }) {
   if (!user) {
     throw new Error("Please sign in first.");
@@ -27,6 +37,7 @@ export async function saveQuizResult(user, { quizId, score, total, answers = [] 
     completedDate + "_" + quizId
   );
 
+  // Keep the first result if one already exists.
   if ((await getDoc(entryRef)).exists()) {
     return false;
   }
@@ -49,7 +60,7 @@ export async function saveQuizResult(user, { quizId, score, total, answers = [] 
       };
     }),
     completedDate: completedDate,
-    completedAt: serverTimestamp(),
+    completedAt: serverTimestamp(), // set by Firestore, used for sorting
   });
 
   return true;
@@ -68,6 +79,8 @@ export async function getCompletedQuizCount(user) {
   return snapshot.data().count;
 }
 
+// How many quizzes the user finished with a perfect score (100%).
+// Used by the "Perfect Score" badge.
 export async function getPerfectQuizCount(user) {
   if (!user) {
     throw new Error("Please sign in first.");
@@ -82,6 +95,7 @@ export async function getPerfectQuizCount(user) {
   return snapshot.data().count;
 }
 
+// The user's whole history for the list page, newest first.
 export async function getQuizHistory(user) {
   if (!user) {
     throw new Error("Please sign in first.");
@@ -101,11 +115,14 @@ export async function getQuizHistory(user) {
       total: data.total,
       percentage: data.percentage,
       completedDate: data.completedDate,
+      // Turn the Firestore timestamp into a normal JavaScript date.
       completedAt: data.completedAt ? data.completedAt.toDate() : null,
     };
   });
 }
 
+// One saved quiz for the detail page, read directly by its id.
+// Returns null if it doesn't exist.
 export async function getQuizHistoryEntry(user, entryId) {
   if (!user) {
     throw new Error("Please sign in first.");
@@ -126,7 +143,7 @@ export async function getQuizHistoryEntry(user, entryId) {
     score: data.score,
     total: data.total,
     percentage: data.percentage,
-    answers: data.answers || [],
+    answers: data.answers || [], // older entries were saved without answers
     completedDate: data.completedDate,
   };
 }
