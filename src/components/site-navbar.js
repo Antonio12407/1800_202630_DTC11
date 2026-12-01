@@ -6,6 +6,10 @@ import logoUrl from "/images/quagga_logo.png";
 
 // Which navbar tab each page belongs to (page filename without ".html").
 // "" is the site root ("/"), which serves index.html.
+// highlightCurrentTab() (below) looks up the current page here and
+// highlights that tab, e.g. on history.html the Profile tab lights up,
+// because Quiz History is opened from the profile page.
+// To add a new page to a tab, add one line here.
 const TAB_FOR_PAGE = {
     "": "home",
     "index": "home",
@@ -114,12 +118,19 @@ class SiteNavbar extends HTMLElement {
      * Pages not in TAB_FOR_PAGE highlight nothing.
      */
     highlightCurrentTab() {
+        // The current page's file name, e.g. "/history.html" -> "history.html".
         const fileName = location.pathname.split("/").pop().toLowerCase();
+        // Drop the ".html" ending: "history.html" -> "history".
         const page = fileName.replace(/\.html$/, "");
+        // Look up its tab, e.g. "history" -> "profile".
         const tab = TAB_FOR_PAGE[page];
 
+        // Not a tab page (e.g. the quiz): leave every tab plain.
         if (!tab) return;
 
+        // Highlight that tab in BOTH navbars (desktop top bar and phone
+        // bottom bar). The look comes from ".navbar a.active" in colors.css;
+        // aria-current="page" tells screen readers "you are here".
         this.querySelectorAll('a[data-tab="' + tab + '"]').forEach(function (link) {
             link.classList.add("active");
             link.setAttribute("aria-current", "page");
