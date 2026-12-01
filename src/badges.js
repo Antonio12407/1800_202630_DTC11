@@ -52,6 +52,21 @@ export function getBadges(stats) {
   });
 }
 
+// The round badge icon, shared by the profile page (renderBadges below)
+// and the progress screen (progress.js), so both always match.
+// Earned badges show their own icon; locked ones show a padlock.
+// Its colours come from badges.css (.badge-item.earned / .locked).
+export function createBadgeCircle(badge) {
+  const circle = document.createElement("div");
+  circle.className = "badge-circle";
+  const icon = document.createElement("i");
+  icon.className = "bi " + (badge.earned ? badge.icon : "bi-lock-fill");
+  // The icon is decoration only; screen readers read the name instead.
+  icon.setAttribute("aria-hidden", "true");
+  circle.appendChild(icon);
+  return circle;
+}
+
 export function renderBadges(container, badges) {
   container.replaceChildren();
 
@@ -62,12 +77,7 @@ export function renderBadges(container, badges) {
     const item = document.createElement("div");
     item.className = "badge-item " + (badge.earned ? "earned" : "locked");
 
-    const circle = document.createElement("div");
-    circle.className = "badge-circle";
-    const icon = document.createElement("i");
-    icon.className = "bi " + (badge.earned ? badge.icon : "bi-lock-fill");
-    icon.setAttribute("aria-hidden", "true");
-    circle.appendChild(icon);
+    const circle = createBadgeCircle(badge);
 
     const name = document.createElement("p");
     name.className = "badge-name";
