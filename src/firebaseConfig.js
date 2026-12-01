@@ -1,4 +1,4 @@
-// src/firebaseAPIConfig.js
+// src/firebaseConfig.js
 // -------------------------------------------------------------
 // Part of the COMP1800 Project 1 Course (BCIT).
 // Starter code provided for students to use and adapt.
