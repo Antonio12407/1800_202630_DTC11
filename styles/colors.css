@@ -1,3 +1,13 @@
+/* styles/colors.css: shared styles loaded on every page.
+   The app's colour palette (used here and in the other CSS files):
+     #FAF5EE  cream page background
+     #E9DCCB  beige panels (navbar, cards, headers)
+     #3E2415  dark brown: main text and primary buttons
+     #6B4226  brown: headings and icons
+     #8A5A3A  light brown: outlines and borders
+     #5C4A3D  muted brown: secondary text
+     #1F6B3A  green: earned / success */
+
 /* App font: Apple's San Francisco via the system font stack.
    SF can't be hosted on a website (Apple's licence), but
    -apple-system / BlinkMacSystemFont show the real San Francisco on

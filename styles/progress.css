@@ -1,10 +1,23 @@
-/* Progress screen (progress.html). Badge circles come from badges.css. */
+/* Progress screen (progress.html): the page shown after Continue on
+   the results screen. The streak card at the top, then one row per
+   badge with a progress bar (rows are built by src/progress.js).
+   Badge circles come from badges.css.
 
+   Colours (same palette as the rest of the app):
+     #6b4226  brown headings / bar fill
+     #3e2415  dark brown text
+     #5c4a3d  muted text
+     #e9dccb  beige (bar track, divider lines)
+     #1f6b3a  green (earned) */
+
+/* The big streak number + fire icon */
 .progress-streak {
     color: #6b4226;
 }
 
-/* Darker than Bootstrap's grey so it passes WCAG AA on the beige page */
+/* Darker than Bootstrap's grey so it passes WCAG AA on the beige page.
+   (WCAG AA = the accessibility standard for readable text contrast.)
+   !important beats Bootstrap's .text-secondary class on these elements. */
 #progress-streak-note,
 #progress-status {
     color: #5c4a3d !important;
@@ -18,10 +31,14 @@
     padding: 0.75rem 0;
 }
 
+/* A thin line between rows. "+" means "a row that comes right after
+   another row", so there's no line above the first one. */
 .progress-badge + .progress-badge {
     border-top: 1px solid #e9dccb;
 }
 
+/* A slightly smaller circle than on the profile page, which never
+   shrinks when the text next to it is long. */
 .progress-badge .badge-circle {
     flex-shrink: 0;
     margin: 0;
@@ -30,11 +47,14 @@
     font-size: 1.4rem;
 }
 
+/* The text side takes all the remaining width. min-width: 0 lets long
+   text wrap instead of pushing the row wider than the screen. */
 .progress-badge-info {
     flex: 1;
     min-width: 0;
 }
 
+/* Top line: badge name on the left, "2 / 3 quizzes" on the right */
 .progress-badge-top {
     display: flex;
     justify-content: space-between;
@@ -48,6 +68,7 @@
     color: #3e2415;
 }
 
+/* "2 / 3 quizzes": nowrap keeps it on one line */
 .progress-badge-count {
     margin: 0;
     font-size: 0.85rem;
@@ -56,6 +77,7 @@
     white-space: nowrap;
 }
 
+/* "Earned!" in green */
 .progress-badge.earned .progress-badge-count {
     color: #1f6b3a;
 }
@@ -66,18 +88,20 @@
     color: #5c4a3d;
 }
 
-/* Bar towards the badge */
+/* Bar towards the badge: a beige track (Bootstrap's .progress)... */
 .progress-badge .progress {
     height: 0.6rem;
     background-color: #e9dccb;
-    border-radius: 999px;
+    border-radius: 999px; /* fully rounded ends */
 }
 
+/* ...filled in brown up to the percentage done (width set in progress.js) */
 .progress-badge .progress-bar {
     background-color: #6b4226;
     border-radius: 999px;
 }
 
+/* A finished badge's bar turns green */
 .progress-badge.earned .progress-bar {
     background-color: #1f6b3a;
 }
