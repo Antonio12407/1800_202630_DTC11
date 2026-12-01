@@ -1,7 +1,15 @@
 import { onAuthReady } from "/src/authentication.js";  // Our function to get authenticated user
+// Import the logo so Vite copies it into the build and gives us its
+// final URL. A plain "./images/..." path inside this JS string isn't
+// seen by Vite, so the logo was missing on the hosted site.
+import logoUrl from "/images/quagga_logo.png";
 
 // Which navbar tab each page belongs to (page filename without ".html").
 // "" is the site root ("/"), which serves index.html.
+// highlightCurrentTab() (below) looks up the current page here and
+// highlights that tab, e.g. on history.html the Profile tab lights up,
+// because Quiz History is opened from the profile page.
+// To add a new page to a tab, add one line here.
 const TAB_FOR_PAGE = {
     "": "home",
     "index": "home",
@@ -32,7 +40,7 @@ class SiteNavbar extends HTMLElement {
                 <!-- Left side: logo + app name, then Home -->
                 <div class="d-flex align-items-center gap-4">
                     <a class="navbar-brand d-flex align-items-center gap-3 m-0" href="#">
-                        <img src="./images/quagga_logo.png" alt="Quaggle logo" width="80" height="62">
+                        <img src="${logoUrl}" alt="Quaggle logo" width="80" height="62">
                         <span class="fw-bold"
                             style="font-family: 'Bricolage Grotesque', Helvetica, sans-serif; font-size: 34px; letter-spacing: -1px;">Quaggle</span>
                     </a>
@@ -110,12 +118,19 @@ class SiteNavbar extends HTMLElement {
      * Pages not in TAB_FOR_PAGE highlight nothing.
      */
     highlightCurrentTab() {
+        // The current page's file name, e.g. "/history.html" -> "history.html".
         const fileName = location.pathname.split("/").pop().toLowerCase();
+        // Drop the ".html" ending: "history.html" -> "history".
         const page = fileName.replace(/\.html$/, "");
+        // Look up its tab, e.g. "history" -> "profile".
         const tab = TAB_FOR_PAGE[page];
 
+        // Not a tab page (e.g. the quiz): leave every tab plain.
         if (!tab) return;
 
+        // Highlight that tab in BOTH navbars (desktop top bar and phone
+        // bottom bar). The look comes from ".navbar a.active" in colors.css;
+        // aria-current="page" tells screen readers "you are here".
         this.querySelectorAll('a[data-tab="' + tab + '"]').forEach(function (link) {
             link.classList.add("active");
             link.setAttribute("aria-current", "page");

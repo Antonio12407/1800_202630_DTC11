@@ -5,7 +5,10 @@
 
 /* The page card: matches the profile cards (rounded, light border,
    beige panels). Full width minus a small gutter on phones, a centered
-   720px column on desktop. */
+   720px column on desktop.
+   !important beats Bootstrap's .container and .px-0 classes on the
+   same element. overflow: hidden clips the beige header to the
+   card's rounded corners. */
 main.history-container {
   width: calc(100% - 1.5rem);
   max-width: 720px !important;
@@ -46,6 +49,8 @@ main.history-container {
 }
 
 /* ---- List of past quizzes ---- */
+/* An <ol> without its numbers or indent; the entries are stacked with
+   a 0.75rem gap between them. */
 #history-list {
   list-style: none;
   margin: 0;
