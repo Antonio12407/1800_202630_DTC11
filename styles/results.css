@@ -34,6 +34,7 @@
     padding: 32px;
 }
 
+/* The three score cards in a row (each takes an equal share: flex: 1) */
 .results-summary {
     display: flex;
     gap: 20px;

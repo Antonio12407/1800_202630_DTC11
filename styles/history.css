@@ -78,6 +78,7 @@ main.history-container {
   transition: background-color 0.15s, transform 0.15s, box-shadow 0.15s;
 }
 
+/* Hover: slightly darker beige, lifted 1px with a soft shadow */
 .history-item:hover {
   color: inherit;
   background-color: #dfcdb6;
@@ -85,11 +86,13 @@ main.history-container {
   box-shadow: 0 3px 8px rgba(62, 36, 21, 0.12);
 }
 
+/* While pressed: drops back down, as if pushed */
 .history-item:active {
   transform: translateY(0);
   box-shadow: none;
 }
 
+/* Keyboard users (Tab key) see a clear outline around the card */
 .history-item:focus-visible {
   outline: 3px solid #8a5a3a;
   outline-offset: 2px;
@@ -105,6 +108,7 @@ main.history-container {
   text-underline-offset: 2px;
 }
 
+/* Right side of the card: "80%" then the › chevron, never squashed */
 .history-side {
   display: flex;
   align-items: center;
@@ -118,10 +122,12 @@ main.history-container {
   transition: transform 0.15s;
 }
 
+/* On hover the chevron nudges right, hinting "this opens" */
 .history-item:hover .history-chevron {
   transform: translateX(3px);
 }
 
+/* Card text: date (bold), score, and the big percentage */
 .history-date {
   font-weight: 600;
   font-size: 0.95rem;
@@ -150,6 +156,8 @@ main.history-container {
   color: #3e2415;
 }
 
+/* Hide the status line when it has no text (once the list has loaded),
+   so it doesn't leave an empty gap above the list */
 #history-status:empty {
   display: none;
 }
@@ -168,6 +176,7 @@ main.history-container {
   margin: 0 0 1rem;
 }
 
+/* One card per question (built by historyDetail.js) */
 .answer-card {
   background-color: #e9dccb;
   border: 2px solid #e9dccb;
@@ -181,6 +190,8 @@ main.history-container {
   margin: 4px 0 0;
 }
 
+/* A thick coloured stripe down the left side: green = right answer,
+   red = wrong answer */
 .answer-card.correct {
   border-left: 8px solid #2e7d32;
 }

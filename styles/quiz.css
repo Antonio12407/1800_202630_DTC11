@@ -54,6 +54,8 @@
     outline-offset: 3px;
 }
 
+/* The "100%" between the buttons. min-width stops the buttons moving
+   when the number changes from e.g. "90%" to "100%". */
 .quiz-zoom-label {
     min-width: 48px;
     font-size: 0.9rem;

@@ -113,6 +113,8 @@ export function onAuthReady(callback) {
 // Maps Firebase Auth error codes to short, user-friendly messages.
 // Helps display clean error alerts instead of raw Firebase codes.
 export function authErrorMessage(error) {
+  // e.g. "auth/wrong-password". error?.code is undefined (not a crash)
+  // if the error has no code.
   const code = (error?.code || "").toLowerCase();
 
   const map = {

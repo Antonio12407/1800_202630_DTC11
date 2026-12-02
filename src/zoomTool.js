@@ -22,6 +22,7 @@ function applyZoom() {
   for (const el of textElements) {
     // Reset the font size before scaling to prevent cumulative resizing.
     el.style.fontSize = "";
+    // e.g. 16px * 1.2 = "19.2px". parseFloat turns "16px" into 16.
     el.style.fontSize = `${parseFloat(getComputedStyle(el).fontSize) * scale}px`;
   }
 

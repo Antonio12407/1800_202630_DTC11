@@ -25,16 +25,22 @@ html body {
     font-family: var(--app-font);
 }
 
+/* Every page: cream background, dark brown text */
 body {
     background-color: #FAF5EE;
     color: #3E2415;
 }
 
+/* Navbars (src/components/site-navbar.js): recolour Bootstrap's grey
+   bg-secondary-subtle background to the app's beige. !important is
+   needed because Bootstrap's own bg-* classes use !important. */
 .navbar.bg-secondary-subtle,
 .top .bg-secondary-subtle {
     background-color: #E9DCCB !important;
 }
 
+/* Navbar links and the "Quaggle" name: brown instead of Bootstrap's
+   near-black text-dark */
 .navbar .text-dark,
 .navbar .navbar-brand,
 .top .text-dark {
@@ -111,10 +117,14 @@ body {
     font-weight: 700;
 }
 
+/* Large paragraph text (Bootstrap's fs-5, e.g. the home page
+   description and the card labels on the profile page) in brown */
 p.fs-5 {
     color: #6B4226 !important;
 }
 
+/* Page headings (e.g. "Quaggle", "Your Profile", "Settings") in brown
+   instead of Bootstrap's near-black text-body-emphasis */
 h1.text-body-emphasis {
     color: #6B4226 !important;
 }
