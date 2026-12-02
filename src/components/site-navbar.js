@@ -23,7 +23,17 @@ const TAB_FOR_PAGE = {
     "settings": "settings",
 };
 
+// The shared navbar, written once here and used on every page by
+// putting <site-navbar></site-navbar> in the HTML. This is a "custom
+// element" (a Web Component): the browser runs this class for every
+// <site-navbar> tag it finds (see customElements.define at the bottom).
+//
+// It draws two navbars, and CSS shows only one at a time:
+//   - desktop (768px and wider): a bar along the top with the logo
+//   - phones: a bar along the bottom with three big icons
 class SiteNavbar extends HTMLElement {
+    // Runs when the browser creates the <site-navbar> element.
+    // super() must come first: it sets up the normal HTML element.
     constructor() {
         super();
         this.renderNavbar();
@@ -31,6 +41,17 @@ class SiteNavbar extends HTMLElement {
         this.highlightCurrentTab();
     }
 
+    // Fill the element with the navbar HTML.
+    // Bootstrap classes used below:
+    //   d-none d-md-block  hidden on phones, shown from 768px up (top bar)
+    //   d-md-none          shown on phones only (bottom bar)
+    //   fixed-top / fixed-bottom  stuck to the top / bottom of the screen
+    //   bg-secondary-subtle       the navbar background (recoloured beige
+    //                             in colors.css)
+    // data-tab="..." marks which tab a link is, for highlightCurrentTab().
+    // data-label="..." repeats the label for the CSS in colors.css that
+    // stops the text shifting when it turns bold.
+    // ${logoUrl} inserts the logo's address imported at the top.
     renderNavbar() {
         this.innerHTML = `
             <!--- Top Navbar Section starts --->
@@ -138,4 +159,5 @@ class SiteNavbar extends HTMLElement {
     }
 }
 
+// Tell the browser: every <site-navbar> tag should use the class above.
 customElements.define('site-navbar', SiteNavbar);
