@@ -78,6 +78,8 @@ function initAuthUI() {
     loginForm?.addEventListener('submit', async (e) => {
         e.preventDefault();
         hideError();
+        // ?. skips safely if an element is missing, and ?? '' uses an
+        // empty string in that case, so the checks below never crash.
         const email = document.querySelector('#loginEmail')?.value?.trim() ?? '';
         const password = document.querySelector('#loginPassword')?.value ?? '';
         if (!email || !password) {
