@@ -67,13 +67,22 @@ export function createBadgeCircle(badge) {
   return circle;
 }
 
+// Draw the badges on the profile page, three side by side:
+//      [icon]       [icon]       [icon]
+//    First Quiz  Quiz Regular  Perfect Score
+//    description  description  description
+//      Earned       Locked       Locked
+// `container` is the #badge-list element; `badges` comes from getBadges.
 export function renderBadges(container, badges) {
+  // Remove what was there before (the "Loading badges..." text).
   container.replaceChildren();
 
   badges.forEach(function (badge) {
+    // col-4 = a third of the row (Bootstrap's 12-column grid).
     const col = document.createElement("div");
     col.className = "col-4";
 
+    // "earned" / "locked" picks the colours in badges.css.
     const item = document.createElement("div");
     item.className = "badge-item " + (badge.earned ? "earned" : "locked");
 
@@ -91,6 +100,7 @@ export function renderBadges(container, badges) {
     status.className = "badge-status";
     status.textContent = badge.earned ? "Earned" : "Locked";
 
+    // Put it together: column > item > (circle, name, description, status)
     item.append(circle, name, description, status);
     col.appendChild(item);
     container.appendChild(col);
