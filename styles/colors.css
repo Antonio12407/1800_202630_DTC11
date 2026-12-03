@@ -16,8 +16,8 @@
    `html:root` / `html body` are slightly stronger than Bootstrap's own
    rules, because rules, so the font wins whatever order the stylesheets load in. */
 html:root {
-    --app-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
-        system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --app-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui,
+        "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     --bs-body-font-family: var(--app-font);
 }
 
@@ -69,7 +69,10 @@ body {
 .navbar a[data-tab] {
     border-radius: 14px;
     padding: 0.25rem 0.75rem;
-    transition: background-color 0.15s ease, box-shadow 0.15s ease, color 0.15s ease;
+    transition:
+        background-color 0.15s ease,
+        box-shadow 0.15s ease,
+        color 0.15s ease;
 }
 
 /* Hover only on devices with a real pointer, so a tap on a phone
@@ -141,9 +144,9 @@ body.page-centered {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
-    min-height: 100dvh;           /* phones: the real visible height */
+    min-height: 100dvh; /* phones: the real visible height */
     padding-top: 1.5rem;
-    padding-bottom: 6rem;         /* room for the fixed bottom navbar */
+    padding-bottom: 6rem; /* room for the fixed bottom navbar */
 }
 
 body.page-centered > .page-content {
@@ -153,7 +156,7 @@ body.page-centered > .page-content {
 
 @media (min-width: 768px) {
     body.page-centered {
-        padding-top: 6.5rem;      /* room for the fixed top navbar */
+        padding-top: 6.5rem; /* room for the fixed top navbar */
         padding-bottom: 1.5rem;
     }
 }
@@ -180,13 +183,13 @@ body.page-centered > .page-content {
 
 /* change color variable */
 .btn.btn-outline-success {
-    --bs-btn-color: #fff;
+    --bs-btn-color: #FFF;
     --bs-btn-bg: #3E2415;
     --bs-btn-border-color: #3E2415;
     --bs-btn-hover-color: #3E2415;
     --bs-btn-hover-bg: #E9DCCB;
     --bs-btn-hover-border-color: #8A5A3A;
-    --bs-btn-active-color: #fff;
+    --bs-btn-active-color: #FFF;
     --bs-btn-active-bg: #6B4226;
     --bs-btn-active-border-color: #6B4226;
     /* Disabled (e.g. Save in Settings before Edit): the same light
