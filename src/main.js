@@ -14,8 +14,8 @@
 // back to "Start Quiz".)
 // -------------------------------------------------------------
 
-import { onAuthReady } from "/src/authentication.js";
-import { getStreakData } from "/src/streak.js";
+import { onAuthReady } from "./authentication.js";
+import { getStreakData } from "./streak.js";
 
 // The parts of main.html this script fills in.
 const nameEl = document.getElementById("name-goes-here");
@@ -92,8 +92,7 @@ async function refreshStreak() {
   if (!currentUser) return;
 
   try {
-    const { completedToday, quizInProgress } =
-      await getStreakData(currentUser);
+    const { completedToday, quizInProgress } = await getStreakData(currentUser);
 
     // One quiz per day: the saved date decides, so this works
     // across tabs and devices and unlocks again tomorrow.

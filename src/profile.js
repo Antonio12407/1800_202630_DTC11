@@ -9,11 +9,11 @@
 // The Log out button is here too (not in the navbar).
 // -------------------------------------------------------------
 
-import { onAuthReady, logoutUser } from "/src/authentication.js";
-import { getStreakData } from "/src/streak.js";
-import { copyWithPopup } from "/src/clipboard.js";
-import { getCompletedQuizCount, getPerfectQuizCount } from "/src/quizHistory.js";
-import { getBadges, renderBadges } from "/src/badges.js";
+import { onAuthReady, logoutUser } from "./authentication.js";
+import { getStreakData } from "./streak.js";
+import { copyWithPopup } from "./clipboard.js";
+import { getCompletedQuizCount, getPerfectQuizCount } from "./quizHistory.js";
+import { getBadges, renderBadges } from "./badges.js";
 
 // Profile page elements, filled in once the user's data loads.
 const nameEl = document.getElementById("profile-name");
@@ -123,10 +123,13 @@ onAuthReady(async function (user) {
   // Badges need both counts.
   if (completedResult.status === "fulfilled" && perfectResult.status === "fulfilled") {
     // getBadges works out which are earned; renderBadges draws them.
-    renderBadges(badgeListEl, getBadges({
-      completed: completedResult.value,
-      perfect: perfectResult.value,
-    }));
+    renderBadges(
+      badgeListEl,
+      getBadges({
+        completed: completedResult.value,
+        perfect: perfectResult.value,
+      })
+    );
   } else {
     console.error("Could not load badges:", perfectResult.reason || completedResult.reason);
     badgeListEl.textContent = "Couldn't load your badges. Please refresh and try again.";

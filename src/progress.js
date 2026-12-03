@@ -13,16 +13,16 @@
 //                  [=======-----]  progress bar
 // -------------------------------------------------------------
 
-import { onAuthReady } from "/src/authentication.js";
-import { getStreakData } from "/src/streak.js";
-import { getCompletedQuizCount, getPerfectQuizCount } from "/src/quizHistory.js";
-import { getBadges, createBadgeCircle } from "/src/badges.js";
+import { onAuthReady } from "./authentication.js";
+import { getStreakData } from "./streak.js";
+import { getCompletedQuizCount, getPerfectQuizCount } from "./quizHistory.js";
+import { getBadges, createBadgeCircle } from "./badges.js";
 
 // The parts of progress.html this script fills in.
-const streakEl = document.getElementById("progress-streak");          // the number
-const unitEl = document.getElementById("progress-streak-unit");       // "day" / "days"
-const noteEl = document.getElementById("progress-streak-note");       // message under it
-const listEl = document.getElementById("progress-badges");            // the badge list
+const streakEl = document.getElementById("progress-streak"); // the number
+const unitEl = document.getElementById("progress-streak-unit"); // "day" / "days"
+const noteEl = document.getElementById("progress-streak-note"); // message under it
+const listEl = document.getElementById("progress-badges"); // the badge list
 
 // Build one badge row (an <li>) for the list.
 // `badge` comes from getBadges() in badges.js:
@@ -118,9 +118,7 @@ onAuthReady(async function (user) {
 
     // Replace the "Loading your progress..." line with one row per badge.
     // The ... spreads the array of rows into separate arguments.
-    listEl.replaceChildren(
-      ...getBadges({ completed, perfect }).map(renderBadgeRow)
-    );
+    listEl.replaceChildren(...getBadges({ completed, perfect }).map(renderBadgeRow));
   } catch (error) {
     console.error("Could not load badge progress:", error);
     document.getElementById("progress-status").textContent =
