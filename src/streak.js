@@ -80,7 +80,7 @@ async function loadStreak(user) {
     userRef: userRef,
     currentStreak: data.currentStreak || 0,
     lastQuizDate: data.lastQuizDate || "",
-    quizProgress: data.quizProgress || null // saved by quizProgress.js
+    quizProgress: data.quizProgress || null, // saved by quizProgress.js
   };
 }
 
@@ -98,16 +98,19 @@ export async function recordQuizCompletion(user) {
 
   // Last quiz was yesterday: the streak continues, so add 1.
   // Anything else (first quiz ever, or a gap of 2+ days): start at 1.
-  const completedYesterday =
-    lastQuizDate !== "" && daysBetween(lastQuizDate, today) === 1;
+  const completedYesterday = lastQuizDate !== "" && daysBetween(lastQuizDate, today) === 1;
   const newStreak = completedYesterday ? currentStreak + 1 : 1;
 
   // Save both fields. { merge: true } only changes these two fields and
   // keeps the rest of the user's document (name, email, ...) as it is.
-  await setDoc(userRef, {
-    currentStreak: newStreak,
-    lastQuizDate: today
-  }, { merge: true });
+  await setDoc(
+    userRef,
+    {
+      currentStreak: newStreak,
+      lastQuizDate: today,
+    },
+    { merge: true }
+  );
 
   return newStreak;
 }
@@ -127,8 +130,7 @@ export async function getStreakData(user) {
   // The streak is only alive if the last quiz was today or yesterday.
   // A gap of 2+ days means at least one whole day had no quiz.
   // (lastQuizDate is "" for a user who has never finished a quiz.)
-  const missedDay =
-    lastQuizDate !== "" && daysBetween(lastQuizDate, today) > 1;
+  const missedDay = lastQuizDate !== "" && daysBetween(lastQuizDate, today) > 1;
 
   if (missedDay && currentStreak !== 0) {
     // Save the reset so Firestore matches what the user sees.
@@ -151,9 +153,8 @@ export async function getStreakData(user) {
     // spot in a quiz today (its `query` is the quiz page's URL
     // settings, e.g. "question=3&answer1=..."). Boolean(...) turns the
     // result into a plain true/false.
-    quizInProgress: !completedToday && Boolean(
-      quizProgress && quizProgress.date === today && quizProgress.query
-    )
+    quizInProgress:
+      !completedToday && Boolean(quizProgress && quizProgress.date === today && quizProgress.query),
   };
 }
 

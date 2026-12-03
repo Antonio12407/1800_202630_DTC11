@@ -90,9 +90,7 @@ export async function getQuiz(quizId) {
 
   const quiz = quizSnapshot.data();
   // Its questions live in a "question" subcollection under the quiz.
-  const questionsSnapshot = await getDocs(
-    collection(db, "Quizzes", quizId, "question")
-  );
+  const questionsSnapshot = await getDocs(collection(db, "Quizzes", quizId, "question"));
 
   if (questionsSnapshot.empty) {
     throw new Error("This quiz has no questions yet.");
@@ -112,17 +110,19 @@ export async function getQuiz(quizId) {
   if (order.length > 0) {
     // A question's place in questionOrder; questions not in the list
     // get a number past the end, so they sort after all listed ones.
-    const position = (question) => {
+    function position(question) {
       const index = order.indexOf(question.id);
       return index === -1 ? order.length : index;
-    };
+    }
     // Sort by that place; ties (both unlisted) fall back to the id.
-    questions.sort((a, b) => position(a) - position(b) || byId(a, b));
+    questions.sort(function (a, b) {
+      return position(a) - position(b) || byId(a, b);
+    });
   }
 
   return {
     id: quizId,
     title: quiz.title || "",
-    questions: questions
+    questions: questions,
   };
 }
