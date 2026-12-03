@@ -52,9 +52,8 @@ export async function copyWithPopup(text, successText, failureText) {
       title: "Copied to clipboard!",
       text: successText,
       timer: 2000,
-      showConfirmButton: false
+      showConfirmButton: false,
     });
-
   } catch (error) {
     console.error("Could not copy:", error);
 
@@ -62,7 +61,7 @@ export async function copyWithPopup(text, successText, failureText) {
       icon: "error",
       title: "Copy failed",
       text: failureText,
-      confirmButtonText: "OK"
+      confirmButtonText: "OK",
     });
   }
 }

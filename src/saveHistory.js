@@ -8,9 +8,9 @@
 // history, so Continue waits for the save to finish first (up to a few
 // seconds, so a slow connection never traps the user here).
 
-import { onAuthReady } from "/src/authentication.js";
-import { saveQuizResult } from "/src/quizHistory.js";
-import { resultsReady } from "/src/results.js";
+import { onAuthReady } from "./authentication.js";
+import { saveQuizResult } from "./quizHistory.js";
+import { resultsReady } from "./results.js";
 
 const statusEl = document.getElementById("status");
 const continueLink = document.getElementById("continue-link");
@@ -39,8 +39,7 @@ onAuthReady(async function (user) {
   } catch (error) {
     console.error("Could not save quiz history:", error);
     if (statusEl) {
-      statusEl.textContent =
-        "Your results are shown, but they could not be saved to your history.";
+      statusEl.textContent = "Your results are shown, but they could not be saved to your history.";
     }
   } finally {
     // "finally" runs whether the save worked, failed or was skipped,

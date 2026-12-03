@@ -31,7 +31,10 @@ function explanationFor(explanation, letter) {
   const lines = String(explanation || "").split(/\r?\n/);
   // Find the line that starts with e.g. "B)".
   const line = lines.find(function (text) {
-    return text.trim().toUpperCase().startsWith(letter + ")");
+    return text
+      .trim()
+      .toUpperCase()
+      .startsWith(letter + ")");
   });
   // Cut off the "B)" (2 characters) and any spaces after it.
   return line ? line.trim().slice(2).trim() : null;
@@ -52,7 +55,9 @@ function withoutVerdict(text) {
 // Resolves when the user closes the pop-up.
 export async function showAnswerBreakdown(question, selectedLetter, isLastQuestion) {
   // The correct letter from Firestore, tidied up (" b " -> "B").
-  const correctLetter = String(question.answer || "").trim().toUpperCase();
+  const correctLetter = String(question.answer || "")
+    .trim()
+    .toUpperCase();
   const isCorrect = selectedLetter === correctLetter;
 
   // The explanation line for the picked option and for the correct one
@@ -67,18 +72,30 @@ export async function showAnswerBreakdown(question, selectedLetter, isLastQuesti
 
   if (pickedWhy || correctWhy) {
     if (isCorrect) {
-      html += "<p><strong>Your answer: " + escapeHtml(selectedLetter + ". " + question.M_C[selectedLetter]) + "</strong></p>";
+      html +=
+        "<p><strong>Your answer: " +
+        escapeHtml(selectedLetter + ". " + question.M_C[selectedLetter]) +
+        "</strong></p>";
       if (pickedWhy) html += "<p>" + escapeHtml(withoutVerdict(pickedWhy)) + "</p>";
     } else {
-      html += "<p><strong>Your answer: " + escapeHtml(selectedLetter + ". " + question.M_C[selectedLetter]) + "</strong></p>";
+      html +=
+        "<p><strong>Your answer: " +
+        escapeHtml(selectedLetter + ". " + question.M_C[selectedLetter]) +
+        "</strong></p>";
       if (pickedWhy) html += "<p>" + escapeHtml(withoutVerdict(pickedWhy)) + "</p>";
-      html += "<p><strong>Correct answer: " + escapeHtml(correctLetter + ". " + question.M_C[correctLetter]) + "</strong></p>";
+      html +=
+        "<p><strong>Correct answer: " +
+        escapeHtml(correctLetter + ". " + question.M_C[correctLetter]) +
+        "</strong></p>";
       if (correctWhy) html += "<p>" + escapeHtml(withoutVerdict(correctWhy)) + "</p>";
     }
   } else {
     // Older questions: one plain explanation.
     if (!isCorrect) {
-      html += "<p><strong>Correct answer: " + escapeHtml(correctLetter + ". " + question.M_C[correctLetter]) + "</strong></p>";
+      html +=
+        "<p><strong>Correct answer: " +
+        escapeHtml(correctLetter + ". " + question.M_C[correctLetter]) +
+        "</strong></p>";
     }
     if (question.explanation) html += "<p>" + escapeHtml(question.explanation) + "</p>";
   }
@@ -93,6 +110,6 @@ export async function showAnswerBreakdown(question, selectedLetter, isLastQuesti
     confirmButtonText: isLastQuestion ? "See results" : "Next question",
     confirmButtonColor: "#3E2415",
     allowOutsideClick: false,
-    allowEscapeKey: false
+    allowEscapeKey: false,
   });
 }

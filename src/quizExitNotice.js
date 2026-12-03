@@ -36,8 +36,8 @@ document.addEventListener("click", async function (event) {
   if (!link) return;
 
   const href = link.getAttribute("href");
-  if (!href || href === "#") return;            // e.g. the logo
-  if (!hasProgress() || !window.Swal) return;   // nothing saved yet: just go
+  if (!href || href === "#") return; // e.g. the logo
+  if (!hasProgress() || !window.Swal) return; // nothing saved yet: just go
 
   // Stop the link opening straight away, so the pop-up can show first.
   event.preventDefault();
@@ -51,7 +51,7 @@ document.addEventListener("click", async function (event) {
     confirmButtonText: "OK",
     confirmButtonColor: "#3E2415",
     timer: 3000,
-    timerProgressBar: true
+    timerProgressBar: true,
   });
 
   // Then go where the user tapped.
