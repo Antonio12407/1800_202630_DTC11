@@ -43,7 +43,13 @@ export async function saveQuizResult(user, { quizId, score, total, answers = [] 
   // The entry's id is today's date + the quiz id, so the same quiz on
   // the same day always gets the same id and can't be saved twice.
   const completedDate = getTodayDate();
-  const entryRef = doc(db, "users", user.uid, "quizHistory", completedDate + "_" + quizId);
+  const entryRef = doc(
+    db,
+    "users",
+    user.uid,
+    "quizHistory",
+    completedDate + "_" + quizId
+  );
 
   // Already saved: keep the first result.
   if ((await getDoc(entryRef)).exists()) {
@@ -88,7 +94,9 @@ export async function getCompletedQuizCount(user) {
     throw new Error("Please sign in first.");
   }
 
-  const snapshot = await getCountFromServer(collection(db, "users", user.uid, "quizHistory"));
+  const snapshot = await getCountFromServer(
+    collection(db, "users", user.uid, "quizHistory")
+  );
   return snapshot.data().count;
 }
 
@@ -101,7 +109,10 @@ export async function getPerfectQuizCount(user) {
   }
 
   const snapshot = await getCountFromServer(
-    query(collection(db, "users", user.uid, "quizHistory"), where("percentage", "==", 100))
+    query(
+      collection(db, "users", user.uid, "quizHistory"),
+      where("percentage", "==", 100)
+    )
   );
   return snapshot.data().count;
 }
@@ -143,7 +154,9 @@ export async function getQuizHistoryEntry(user, entryId) {
   }
 
   // Read users/{uid}/quizHistory/{entryId}.
-  const entrySnap = await getDoc(doc(db, "users", user.uid, "quizHistory", entryId));
+  const entrySnap = await getDoc(
+    doc(db, "users", user.uid, "quizHistory", entryId)
+  );
 
   if (!entrySnap.exists()) {
     return null;

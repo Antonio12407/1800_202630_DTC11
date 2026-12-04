@@ -15,9 +15,9 @@
 //   Correct answer: C. ...      (only for wrong answers)
 // -------------------------------------------------------------
 
-import { onAuthReady } from "./authentication.js";
-import { getQuizHistoryEntry } from "./quizHistory.js";
-import { getQuiz } from "./quizzes.js";
+import { onAuthReady } from "/src/authentication.js";
+import { getQuizHistoryEntry } from "/src/quizHistory.js";
+import { getQuiz } from "/src/quizzes.js";
 
 const dateEl = document.getElementById("detail-date");
 const statusEl = document.getElementById("detail-status");
@@ -52,7 +52,8 @@ onAuthReady(async function (user) {
       year: "numeric",
     });
     // e.g. "4 / 5 correct (80%)"
-    statusEl.textContent = quiz.score + " / " + quiz.total + " correct (" + quiz.percentage + "%)";
+    statusEl.textContent =
+      quiz.score + " / " + quiz.total + " correct (" + quiz.percentage + "%)";
 
     // Quizzes taken before answers were saved only have the score.
     if (quiz.answers.length === 0) {

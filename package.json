@@ -1,5 +1,5 @@
 {
-  "name": "web_template",
+  "name": "quaggle",
   "version": "1.0.0",
   "type": "module",
   "scripts": {
@@ -11,8 +11,6 @@
     "vite": "^7.3.7"
   },
   "dependencies": {
-    "@popperjs/core": "^2.11.8",
-    "bootstrap": "^5.3.9",
     "firebase": "^13.0.0"
   }
 }

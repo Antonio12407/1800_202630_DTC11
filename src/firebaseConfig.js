@@ -1,4 +1,4 @@
-// src/firebaseAPIConfig.js
+// src/firebaseConfig.js
 // -------------------------------------------------------------
 // Part of the COMP1800 Project 1 Course (BCIT).
 // Starter code provided for students to use and adapt.
@@ -43,4 +43,6 @@ const app = initializeApp(firebaseConfig);
 // or signout operations (that's why we export it).
 // ---------------------------------------------------------
 export const auth = getAuth(app);
+// The Firestore database, where the app stores users, quizzes and quiz
+// history. Every file that reads or saves data imports this `db`.
 export const db = getFirestore(app);

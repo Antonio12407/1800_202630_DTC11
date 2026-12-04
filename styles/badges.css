@@ -49,7 +49,7 @@
 
 .badge-description {
     font-size: 0.8rem;
-    color: #5c4a3d;
+    color: #5C4A3D;
 }
 
 /* "Earned" / "Locked" label, pushed to the bottom so labels line up */
@@ -62,11 +62,11 @@
 
 /* Earned badges show a green status */
 .badge-item.earned .badge-status {
-    color: #1f6b3a;
+    color: #1F6B3A;
 }
 
 /* Locked badges use a muted colour so they look inactive */
 .badge-item.locked .badge-status,
 .badge-item.locked .badge-name {
-    color: #5c4a3d;
+    color: #5C4A3D;
 }

@@ -1,39 +1,52 @@
 // src/main.js
 // -------------------------------------------------------------
-// Runs on main.html (the dashboard). Once Firebase reports the
-// logged-in user, it shows their name and streak, and sets the quiz
-// button: Start Quiz, Continue Quiz (started but not finished), or
-// Completed Today with a Quiz History button beside it.
+// Runs on main.html (the dashboard / home page for logged-in users).
+// Once Firebase reports the logged-in user, it:
+//   1. shows "Welcome, <name>!"
+//   2. sets the quiz button to one of three states:
+//        Start Quiz       today's quiz hasn't been started
+//        Continue Quiz    today's quiz was started but not finished
+//        Completed Today  today's quiz is done (button disabled), with
+//                         a "Quiz History" button added beside it
 // This is the only script that changes the button, so they can't
-// overwrite each other.
+// overwrite each other. (It used to be three scripts, and whichever
+// finished loading last won, so "Continue Quiz" sometimes flipped
+// back to "Start Quiz".)
 // -------------------------------------------------------------
 
-import { onAuthReady } from "/src/authentication.js";
-import { getStreakData } from "/src/streak.js";
+import { onAuthReady } from "./authentication.js";
+import { getStreakData } from "./streak.js";
 
+// The parts of main.html this script fills in.
 const nameEl = document.getElementById("name-goes-here");
-const streakEl = document.getElementById("streak-count");
 const startBtn = document.getElementById("start-quiz");
 
-// Keep Start Quiz disabled until the saved completion date is checked.
+// Keep Start Quiz disabled until the saved completion date is checked,
+// so nobody can start a quiz they've already finished today.
 startBtn.disabled = true;
 
-// Start Quiz goes to the first question.
+// Start Quiz goes to the first question. (For "Continue Quiz" the
+// quiz page itself jumps to the saved question: see quizProgress.js.)
 startBtn.addEventListener("click", function () {
   location.href = "quiz.html";
 });
 
 // The "Quiz History" button shown beside "Completed Today".
+// buttonRow is the element around the Start Quiz button. Its original
+// class is saved so it can be put back if the history button goes away.
 const buttonRow = startBtn.parentElement;
 const buttonRowClass = buttonRow.className;
+// The history button once it's on the page, or null while it isn't.
 let historyBtn = null;
 
+// Add the Quiz History button (only once, even if called again).
 function showHistoryButton() {
   if (historyBtn) return; // already there (the page re-checks often)
 
   // Put the two buttons side by side (even on phones).
   buttonRow.className = "d-flex flex-wrap justify-content-center gap-2";
 
+  // A link styled as a button, matching Start Quiz.
   historyBtn = document.createElement("a");
   historyBtn.href = "history.html";
   historyBtn.className = "btn btn-outline-success btn-lg px-4";
@@ -41,6 +54,8 @@ function showHistoryButton() {
   buttonRow.appendChild(historyBtn);
 }
 
+// Remove the Quiz History button and restore the original layout,
+// e.g. when a new day starts while the page is still open.
 function hideHistoryButton() {
   if (!historyBtn) return;
   historyBtn.remove();
@@ -49,6 +64,7 @@ function hideHistoryButton() {
 }
 
 // Show the button as finished for today, with Quiz History beside it.
+// btn-secondary is Bootstrap's grey button, so it looks unavailable.
 function lockStartButton() {
   startBtn.textContent = "Completed Today";
   startBtn.classList.replace("btn-outline-success", "btn-secondary");
@@ -65,19 +81,18 @@ function unlockStartButton(quizInProgress) {
   hideHistoryButton();
 }
 
+// The logged-in user, saved once Firebase reports them, so
+// refreshStreak() can be called again later (see the bottom of the file).
 let currentUser = null;
 
-// Load the streak and today's status from Firestore and show them.
+// Load today's quiz status from Firestore and set the button to match.
 // getStreakData also resets (and saves) the streak to 0 if a day was missed.
 async function refreshStreak() {
+  // Firebase hasn't reported the user yet: nothing to load.
   if (!currentUser) return;
 
   try {
-    const { currentStreak, completedToday, quizInProgress } =
-      await getStreakData(currentUser);
-    if (streakEl) {
-      streakEl.textContent = currentStreak;
-    }
+    const { completedToday, quizInProgress } = await getStreakData(currentUser);
 
     // One quiz per day: the saved date decides, so this works
     // across tabs and devices and unlocks again tomorrow.
@@ -94,6 +109,8 @@ async function refreshStreak() {
   }
 }
 
+// Runs once Firebase knows whether someone is logged in (and again if
+// that changes). `user` is the logged-in user, or null if nobody is.
 onAuthReady(function (user) {
   // Logged-out users go back to the landing page.
   if (!user) {
@@ -112,10 +129,13 @@ onAuthReady(function (user) {
 // The streak depends on today's date, so re-check it whenever the user
 // comes back to this page. Otherwise a tab left open overnight, or a page
 // restored with the Back button, keeps showing yesterday's streak.
+// "pageshow" with event.persisted = the browser restored the page from
+// its back/forward cache instead of loading it fresh.
 window.addEventListener("pageshow", function (event) {
   if (event.persisted) refreshStreak();
 });
 
+// "visibilitychange" fires when the user switches back to this tab.
 document.addEventListener("visibilitychange", function () {
   if (document.visibilityState === "visible") refreshStreak();
 });

@@ -39,7 +39,9 @@
     font-size: 1.1rem;
     border: 2px solid #8A5A3A;
     border-radius: 10px;
-    transition: background-color 0.2s, color 0.2s;
+    transition:
+        background-color 0.2s,
+        color 0.2s;
 }
 
 .quiz-zoom-btn:hover {
@@ -54,6 +56,8 @@
     outline-offset: 3px;
 }
 
+/* The "100%" between the buttons. min-width stops the buttons moving
+   when the number changes from e.g. "90%" to "100%". */
 .quiz-zoom-label {
     min-width: 48px;
     font-size: 0.9rem;
@@ -82,7 +86,7 @@
 /* Multiple-choice answer buttons */
 .answer-button {
     background-color: #3E2415;
-    color: #fff;
+    color: #FFFFFF;
     border: 2px solid #3E2415;
     border-radius: 14px;
     min-height: 80px;
@@ -90,7 +94,9 @@
     font-size: 1.3rem;
     font-weight: 600;
     overflow-wrap: anywhere;
-    transition: background-color 0.2s, color 0.2s;
+    transition:
+        background-color 0.2s,
+        color 0.2s;
 }
 
 /* Answer button hover and keyboard focus states */
@@ -109,7 +115,7 @@
 /* Visual feedback when an answer button is pressed */
 .answer-button:active {
     background-color: #6B4226 !important;
-    color: #fff !important;
+    color: #FFFFFF !important;
     border-color: #6B4226 !important;
 }
 

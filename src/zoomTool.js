@@ -22,6 +22,7 @@ function applyZoom() {
   for (const el of textElements) {
     // Reset the font size before scaling to prevent cumulative resizing.
     el.style.fontSize = "";
+    // e.g. 16px * 1.2 = "19.2px". parseFloat turns "16px" into 16.
     el.style.fontSize = `${parseFloat(getComputedStyle(el).fontSize) * scale}px`;
   }
 
@@ -40,8 +41,12 @@ function change(delta) {
 }
 
 // Increase or decrease the zoom level when a button is clicked.
-zoomIn.addEventListener("click", () => change(STEP));
-zoomOut.addEventListener("click", () => change(-STEP));
+zoomIn.addEventListener("click", function () {
+  change(STEP);
+});
+zoomOut.addEventListener("click", function () {
+  change(-STEP);
+});
 
 // Apply the initial zoom level when the page loads.
 applyZoom();
