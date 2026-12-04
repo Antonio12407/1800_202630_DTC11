@@ -7,8 +7,9 @@
 // answering a question reloads quiz.html with the next question number
 // and the answer added, e.g.
 //   quiz.html?quiz=abc123&total=5&question=3&answer1=B. ...&answer2=A. ...
-// This means a refresh never loses progress, and quizProgress.js can
-// save the address so "Continue Quiz" brings the user back here.
+// This keeps earlier answers when the next question loads, and
+// quizProgress.js can save the address so "Continue Quiz" brings
+// the user back here.
 //
 // After each answer a pop-up explains whether it was right
 // (answerBreakdown.js). After the last question the quiz is recorded
@@ -46,7 +47,7 @@ async function loadQuiz() {
 
         // Keep the quiz the user started, even if midnight passes;
         // otherwise start today's quiz.
-        const quizId = parameters.get("quiz") || await getTodaysQuizId();
+        const quizId = parameters.get("quiz") || (await getTodaysQuizId());
         const quiz = await getQuiz(quizId);
         const questions = quiz.questions;
 
@@ -59,8 +60,7 @@ async function loadQuiz() {
         // (e.g. a fresh start, or an edited URL) starts at question 1.
         let questionNumber = Number(parameters.get("question"));
 
-        if (!questionNumber || questionNumber < 1 ||
-            questionNumber > questions.length) {
+        if (!questionNumber || questionNumber < 1 ||    questionNumber > questions.length) {
             questionNumber = 1;
         }
 
@@ -69,19 +69,16 @@ async function loadQuiz() {
         const question = questions[questionNumber - 1];
 
         // Display the question number and text.
-        document.getElementById("question-title").textContent =
-            "Question " + questionNumber;
+        document.getElementById("question-title").textContent = "Question " + questionNumber;
 
-        document.getElementById("question-description").textContent =
-            question.details;
+        document.getElementById("question-description").textContent = question.details;
 
         // Display an image only if the question has one
         // (the box is hidden by default in quiz.html).
         const questionImage = document.querySelector(".image-placeholder");
 
         if (questionImage && question.img) {
-            questionImage.style.backgroundImage =
-                "url('" + question.img + "')";
+            questionImage.style.backgroundImage = "url('" + question.img + "')";
             questionImage.style.backgroundSize = "cover";
             questionImage.style.backgroundPosition = "center";
             questionImage.hidden = false;
@@ -93,8 +90,7 @@ async function loadQuiz() {
         answerButtons.forEach(function (button, index) {
             const letter = letters[index];
 
-            button.textContent =
-                letter + ". " + question.M_C[letter];
+            button.textContent = letter + ". " + question.M_C[letter];
         });
 
         // Show the previously selected answer (e.g. after the Back
@@ -116,14 +112,10 @@ async function loadQuiz() {
         // wrong, and why), then move to the next question.
         answerButtons.forEach(function (button, index) {
             button.addEventListener("click", async function () {
-
                 // Keep the user's selected answer in the URL, e.g.
                 // answer2 = "B. The address ends in .co". results.js
                 // reads these to score the quiz.
-                parameters.set(
-                    "answer" + questionNumber,
-                    button.textContent.trim()
-                );
+                parameters.set("answer" + questionNumber, button.textContent.trim());
 
                 // No double answers while the pop-up is open.
                 answerButtons.forEach(function (other) {
@@ -145,13 +137,9 @@ async function loadQuiz() {
                 if (!isLastQuestion) {
                     // Move to the next question: reload quiz.html with
                     // question = the next number (answers so far kept).
-                    parameters.set(
-                        "question",
-                        String(questionNumber + 1)
-                    );
+                    parameters.set("question", String(questionNumber + 1));
 
-                    window.location.href =
-                        "quiz.html?" + parameters.toString();
+                    window.location.href = "quiz.html?" + parameters.toString();
                     return;
                 }
 
@@ -165,8 +153,7 @@ async function loadQuiz() {
                     // so the results page can score them and save them to
                     // quiz history.
                     parameters.delete("question");
-                    window.location.href =
-                        "results.html?" + parameters.toString();
+                    window.location.href = "results.html?" + parameters.toString();
                 } catch (error) {
                     console.error("Could not save quiz completion:", error);
 
@@ -198,32 +185,32 @@ async function loadQuiz() {
         progress.replaceChildren();
         for (let number = 1; number <= total; number++) {
             const segment = document.createElement("span");
-            segment.className = "quiz-progress-segment " +
-                (number < questionNumber ? "done"
-                    : number === questionNumber ? "current" : "upcoming");
+            // Mark each segment as completed, current, or upcoming.
+            if (number < questionNumber) {
+                segment.className = "quiz-progress-segment done";
+            } else if (number === questionNumber) {
+                segment.className = "quiz-progress-segment current";
+            } else {
+                segment.className = "quiz-progress-segment upcoming";
+            }
             progress.appendChild(segment);
         }
 
         // Screen readers announce the progress as "Question 2 of 5".
         progress.setAttribute("aria-valuemax", String(total));
         progress.setAttribute("aria-valuenow", String(questionNumber));
-        progress.setAttribute("aria-valuetext",
-            "Question " + questionNumber + " of " + total);
+        progress.setAttribute("aria-valuetext", "Question " + questionNumber + " of " + total);
 
         // The "2 / 5" pill next to the segments.
-        document.getElementById("progress-label").textContent =
-            questionNumber + " / " + total;
-
+        document.getElementById("progress-label").textContent = questionNumber + " / " + total;
     } catch (error) {
         // Something went wrong loading the quiz: show the error in place
         // of the question and disable the buttons so nothing breaks.
         console.error("Error loading quiz:", error);
 
-        document.getElementById("question-title").textContent =
-            "Unable to load quiz";
+        document.getElementById("question-title").textContent = "Unable to load quiz";
 
-        document.getElementById("question-description").textContent =
-            error.message;
+        document.getElementById("question-description").textContent = error.message;
 
         answerButtons.forEach(function (button) {
             button.disabled = true;

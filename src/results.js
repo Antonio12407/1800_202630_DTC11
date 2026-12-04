@@ -32,12 +32,12 @@ async function showResults() {
     try {
         // Score the quiz the user actually took (quiz.js puts its id in
         // the URL), falling back to today's quiz.
-        const quizId = parameters.get("quiz") || await getTodaysQuizId();
+        const quizId = parameters.get("quiz") || (await getTodaysQuizId());
         const quiz = await getQuiz(quizId);
 
         // One entry per question: what the user picked and whether it was right.
         // Questions are already in display order, so question 1 is index 0.
-        const answers = quiz.questions.map((question, index) => {
+        const answers = quiz.questions.map(function (question, index) {
             const questionNumber = index + 1;
             const userAnswer = getSelectedAnswer(questionNumber);
 
@@ -55,28 +55,28 @@ async function showResults() {
             return {
                 questionNumber: questionNumber,
                 question: question.details,
-                selected: selected,                // e.g. "B"
-                selectedText: userAnswer.trim(),   // e.g. "B. The address ends ..."
+                selected: selected, // e.g. "B"
+                selectedText: userAnswer.trim(), // e.g. "B. The address ends ..."
                 correctAnswer: correctAnswer,
-                isCorrect: selected === correctAnswer
+                isCorrect: selected === correctAnswer,
             };
         });
 
         // Count the correct ones and work out the percentage (rounded).
         const total = answers.length;
-        const score = answers.filter((answer) => answer.isCorrect).length;
+        const score = answers.filter(function (answer) {
+            return answer.isCorrect;
+        }).length;
         const percentage = Math.round((score / total) * 100);
 
         // Display the results on the HTML page.
         document.getElementById("score").textContent = score;
         document.getElementById("total").textContent = total;
-        document.getElementById("percentage").textContent =
-            percentage + "%";
+        document.getElementById("percentage").textContent = percentage + "%";
 
         status.textContent = "";
 
         return { quizId, score, total, answers };
-
     } catch (error) {
         // Show what went wrong instead of a page stuck on "Loading...".
         console.error("Error loading results:", error);
