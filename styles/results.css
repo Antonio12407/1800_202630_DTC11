@@ -85,7 +85,9 @@
     text-decoration: none;
     font-size: 1.3rem;
     font-weight: 600;
-    transition: background-color 0.2s, color 0.2s;
+    transition:
+        background-color 0.2s,
+        color 0.2s;
 }
 
 /* Button hover and keyboard focus states */
@@ -113,7 +115,6 @@
 
 /* Adjust the results layout for smaller screens */
 @media (max-width: 575.98px) {
-
     /* Fill the screen edge to edge without the card frame */
     .results-container {
         width: 100%;
