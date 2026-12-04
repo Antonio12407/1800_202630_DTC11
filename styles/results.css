@@ -1,13 +1,4 @@
-/* Results Page */
-
-body {
-    background-color: #FAF5EE;
-    color: #3E2415;
-    font-family: Arial, sans-serif;
-}
-
-/* Main Container */
-
+/* Main results card */
 .results-container {
     width: calc(100% - 32px);
     max-width: 960px;
@@ -18,8 +9,7 @@ body {
     box-shadow: 0 8px 24px rgba(62, 36, 21, 0.08);
 }
 
-/* Header */
-
+/* Results heading and introductory text */
 .results-header {
     background-color: #E9DCCB;
     padding: 32px;
@@ -38,21 +28,20 @@ body {
     font-size: 1.1rem;
 }
 
-/* Results Content */
-
+/* Results content and score summary layout */
 .results-content {
     background-color: #FAF5EE;
     padding: 32px;
 }
 
+/* The three score cards in a row (each takes an equal share: flex: 1) */
 .results-summary {
     display: flex;
     gap: 20px;
     margin-bottom: 24px;
 }
 
-/* Score Cards */
-
+/* Score cards */
 .results-card {
     flex: 1;
     background-color: #E9DCCB;
@@ -76,16 +65,14 @@ body {
     margin: 0;
 }
 
-/* Status Message */
-
+/* Results status message */
 #status {
     text-align: center;
     color: #6B4226;
     margin-bottom: 20px;
 }
 
-/* Dashboard Button */
-
+/* Dashboard and share buttons */
 .back-button {
     display: block;
     width: 100%;
@@ -101,6 +88,7 @@ body {
     transition: background-color 0.2s, color 0.2s;
 }
 
+/* Button hover and keyboard focus states */
 .back-button:hover,
 .back-button:focus-visible {
     background-color: #E9DCCB;
@@ -113,14 +101,26 @@ body {
     outline-offset: 3px;
 }
 
-/* Mobile Responsiveness */
+/* Disabled share button while the score is loading */
+.back-button:disabled,
+.back-button:disabled:hover {
+    background-color: #3E2415;
+    color: white;
+    border-color: #3E2415;
+    opacity: 0.5;
+    cursor: not-allowed;
+}
 
+/* Adjust the results layout for smaller screens */
 @media (max-width: 575.98px) {
 
+    /* Fill the screen edge to edge without the card frame */
     .results-container {
-        width: calc(100% - 24px);
-        margin: 16px auto;
-        border-radius: 16px;
+        width: 100%;
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
     }
 
     .results-header,
@@ -132,6 +132,7 @@ body {
         font-size: 1.8rem;
     }
 
+    /* Stack the score cards vertically on mobile */
     .results-summary {
         flex-direction: column;
         gap: 16px;

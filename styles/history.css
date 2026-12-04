@@ -1,139 +1,231 @@
-body {
-  background-color: #faf5ee;
-  color: #3e2415;
-  padding-top: 0;
-  padding-bottom: calc(110px + env(safe-area-inset-bottom));
-}
+/* Quiz History (history.html) and Quiz Result (history-detail.html).
+   Content starts at the top of the page (not vertically centered).
+   Room for the navbars comes from the shared page-centered body class
+   in colors.css; the card has no page-content class, so it isn't centered. */
 
+/* The page card: matches the profile cards (rounded, light border,
+   beige panels). Full width minus a small gutter on phones, a centered
+   720px column on desktop.
+   !important beats Bootstrap's .container and .px-0 classes on the
+   same element. overflow: hidden clips the beige header to the
+   card's rounded corners. */
 main.history-container {
-  width: 100%;
-  max-width: 100% !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  background-color: #faf5ee;
-  border: 0;
-  border-radius: 0;
-  overflow: hidden;
+    width: calc(100% - 1.5rem);
+    max-width: 720px !important;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 !important;
+    background-color: #FAF5EE;
+    border: 2px solid var(--bs-border-color);
+    border-radius: 1rem;
+    overflow: hidden;
 }
 
 .history-header {
-  background-color: #e9dccb;
-  padding: 18px 16px;
-  text-align: center;
-  border-bottom: 2px solid #8a5a3a;
+    background-color: #E9DCCB;
+    padding: 1.25rem 1rem;
+    text-align: center;
+    border-bottom: 2px solid var(--bs-border-color);
 }
 
 .history-header h1 {
-  font-size: 26px;
-  font-weight: 700;
-  color: #6b4226;
-  margin: 0;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #6B4226;
+    margin: 0;
 }
 
+/* "Tap a quiz to see your answers" under the title */
+.history-hint {
+    margin: 0.25rem 0 0;
+    font-size: 0.9rem;
+    color: #5C4A3D;
+}
+
+/* Same colour as the page, no minimum height: no stray strip below. */
 .history-content {
-  background-color: #d8c2ad;
-  padding: 16px;
-  min-height: 60vh;
+    background-color: #FAF5EE;
+    padding: 1rem;
 }
 
+/* ---- List of past quizzes ---- */
+/* An <ol> without its numbers or indent; the entries are stacked with
+   a 0.75rem gap between them. */
 #history-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
 }
 
+/* Each entry is a link to its breakdown (history.js). It looks
+   clickable even without hover (phones): a brown outline, a
+   "View breakdown" label and a chevron on the right. */
 .history-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  background-color: #e9dccb;
-  border: 2px solid #8a5a3a;
-  border-radius: 14px;
-  padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    background-color: #E9DCCB;
+    border: 2px solid #8A5A3A;
+    border-radius: 0.75rem;
+    padding: 0.875rem 1rem;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+        background-color 0.15s,
+        transform 0.15s,
+        box-shadow 0.15s;
 }
 
+/* Hover: slightly darker beige, lifted 1px with a soft shadow */
+.history-item:hover {
+    color: inherit;
+    background-color: #DFCDB6;
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px rgba(62, 36, 21, 0.12);
+}
+
+/* While pressed: drops back down, as if pushed */
+.history-item:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+/* Keyboard users (Tab key) see a clear outline around the card */
+.history-item:focus-visible {
+    outline: 3px solid #8A5A3A;
+    outline-offset: 2px;
+}
+
+/* "View breakdown ›" cue */
+.history-cta {
+    margin-top: 0.35rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #6B4226;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+/* Right side of the card: "80%" then the › chevron, never squashed */
+.history-side {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+}
+
+.history-chevron {
+    font-size: 1.25rem;
+    color: #6B4226;
+    transition: transform 0.15s;
+}
+
+/* On hover the chevron nudges right, hinting "this opens" */
+.history-item:hover .history-chevron {
+    transform: translateX(3px);
+}
+
+/* Card text: date (bold), score, and the big percentage */
 .history-date {
-  font-weight: 600;
-  font-size: 0.95rem;
-  line-height: 1.3;
+    font-weight: 600;
+    font-size: 0.95rem;
+    line-height: 1.3;
+    color: #3E2415;
 }
 
 .history-score {
-  font-size: 0.85rem;
-  color: #6b4226;
-  margin-top: 2px;
+    font-size: 0.875rem;
+    color: #6B4226;
+    margin-top: 2px;
 }
 
 .history-percent {
-  flex-shrink: 0;
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: #6b4226;
+    flex-shrink: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #6B4226;
 }
 
-#history-status {
-  text-align: center;
-  margin: 24px 8px;
-  font-size: 1rem;
+/* ---- Status and empty state, centered ---- */
+#history-status,
+#detail-status {
+    text-align: center;
+    margin: 1rem 0.5rem;
+    color: #3E2415;
 }
 
-#start-link {
-  display: block;
-  width: 100%;
-  padding: 14px;
-  font-size: 1.1rem;
-  background-color: #6b4226;
-  color: #faf5ee;
-  border-radius: 30px;
+/* Hide the status line when it has no text (once the list has loaded),
+   so it doesn't leave an empty gap above the list */
+#history-status:empty {
+    display: none;
 }
 
-#start-link:hover {
-  background-color: #3e2415;
-  color: #faf5ee;
+/* ---- Quiz Result page (history-detail.html) ---- */
+#detail-date {
+    text-align: center;
+    color: #6B4226;
+    margin: 0.25rem 0 0;
 }
 
-@media (min-width: 769px) {
-  body {
-    padding-top: 105px;
-    padding-bottom: 0;
-  }
+/* List of answers on the quiz result page (no bullets or indent) */
+#answer-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1rem;
+}
 
-  main.history-container {
-    max-width: 720px !important;
-    margin: 1.5rem auto !important;
-    border: 2px solid #8a5a3a;
-    border-radius: 20px;
-  }
+/* One card per question (built by historyDetail.js) */
+.answer-card {
+    background-color: #E9DCCB;
+    border: 2px solid #E9DCCB;
+    border-radius: 0.75rem;
+    padding: 0.875rem 1rem;
+    margin-bottom: 0.75rem;
+    color: #3E2415;
+}
 
-  .history-header h1 {
-    font-size: 36px;
-  }
+.answer-card p {
+    margin: 4px 0 0;
+}
 
-  .history-content {
-    background-color: #d8c2ad;
-    padding: 16px;
-    min-height: calc(100vh - 70px - 110px);
-  }
+/* A thick coloured stripe down the left side: green = right answer,
+   red = wrong answer */
+.answer-card.correct {
+    border-left: 8px solid #2E7D32;
+}
 
-  .history-date {
-    font-size: 1.05rem;
-  }
+.answer-card.incorrect {
+    border-left: 8px solid #B3261E;
+}
 
-  .history-score {
-    font-size: 0.95rem;
-  }
+/* Desktop */
+@media (min-width: 768px) {
+    .history-header {
+        padding: 1.5rem;
+    }
 
-  .history-percent {
-    font-size: 1.6rem;
-  }
+    .history-header h1 {
+        font-size: 2.25rem;
+    }
 
-  #start-link {
-    display: inline-block;
-    width: auto;
-    padding: 10px 24px;
-  }
+    .history-content {
+        padding: 1.5rem;
+    }
+
+    .history-date {
+        font-size: 1.05rem;
+    }
+
+    .history-score {
+        font-size: 0.95rem;
+    }
+
+    .history-percent {
+        font-size: 1.6rem;
+    }
 }

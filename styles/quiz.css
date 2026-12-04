@@ -1,9 +1,4 @@
-body {
-    background-color: #FAF5EE !important;
-    color: #3E2415;
-    font-family: Arial, sans-serif;
-}
-
+/* Main quiz card */
 .quiz-container {
     background-color: #FAF5EE;
     width: calc(100% - 32px);
@@ -15,9 +10,10 @@ body {
     box-shadow: 0 8px 24px rgba(62, 36, 21, 0.08);
 }
 
+/* Question background, spacing and text */
 .question-container {
     background-color: #E9DCCB;
-    padding: 32px !important;
+    padding: 32px 32px 12px !important;
     font-size: 1.15rem;
     line-height: 1.7;
 }
@@ -27,6 +23,49 @@ body {
     font-weight: 700;
 }
 
+/* Text zoom controls */
+.quiz-zoom-controls {
+    flex-shrink: 0;
+}
+
+.quiz-zoom-btn {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #FAF5EE;
+    color: #6B4226;
+    font-size: 1.1rem;
+    border: 2px solid #8A5A3A;
+    border-radius: 10px;
+    transition:
+        background-color 0.2s,
+        color 0.2s;
+}
+
+.quiz-zoom-btn:hover {
+    background-color: #6B4226;
+    color: #FFFFFF;
+    border-color: #6B4226;
+}
+
+/* Highlight zoom buttons during keyboard navigation */
+.quiz-zoom-btn:focus-visible {
+    outline: 3px solid #8A5A3A;
+    outline-offset: 3px;
+}
+
+/* The "100%" between the buttons. min-width stops the buttons moving
+   when the number changes from e.g. "90%" to "100%". */
+.quiz-zoom-label {
+    min-width: 48px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #6B4226;
+}
+
+/* Display question images on the right with text wrapping around them */
 .image-placeholder {
     width: 40%;
     max-width: 280px;
@@ -38,14 +77,16 @@ body {
     border-radius: 16px;
 }
 
-.quiz-container > section:last-child {
+/* Keep the answer section visually separate from the question */
+.quiz-container>section:last-child {
     background-color: #FAF5EE !important;
     padding: 28px !important;
 }
 
+/* Multiple-choice answer buttons */
 .answer-button {
     background-color: #3E2415;
-    color: #fff;
+    color: #FFFFFF;
     border: 2px solid #3E2415;
     border-radius: 14px;
     min-height: 80px;
@@ -53,9 +94,12 @@ body {
     font-size: 1.3rem;
     font-weight: 600;
     overflow-wrap: anywhere;
-    transition: background-color 0.2s, color 0.2s;
+    transition:
+        background-color 0.2s,
+        color 0.2s;
 }
 
+/* Answer button hover and keyboard focus states */
 .answer-button:hover,
 .answer-button:focus-visible {
     background-color: #E9DCCB;
@@ -68,34 +112,79 @@ body {
     outline-offset: 3px;
 }
 
+/* Visual feedback when an answer button is pressed */
 .answer-button:active {
     background-color: #6B4226 !important;
-    color: #fff !important;
+    color: #FFFFFF !important;
     border-color: #6B4226 !important;
 }
 
-.quiz-container .text-secondary {
-    color: #6B4226 !important;
+/* Segmented progress bar with the question count on the right */
+.quiz-progress-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
 }
 
-.progress {
-    height: 18px;
-    border-radius: 20px;
-    background-color: #E9DCCB;
+/* Fill the available space beside the question count */
+.quiz-progress {
+    flex: 1;
+    display: flex;
+    gap: 6px;
 }
 
-.progress-bar {
-    background-color: #6B4226 !important;
-    color: #fff;
+/* Create one equally sized rounded segment per question */
+.quiz-progress-segment {
+    flex: 1;
+    height: 12px;
+    border-radius: 999px;
+    transition: background-color 0.25s ease;
 }
 
+/* Completed questions */
+.quiz-progress-segment.done {
+    background-color: #3E2415;
+}
+
+/* Current question */
+.quiz-progress-segment.current {
+    background-color: #8A5A3A;
+}
+
+/* Upcoming questions */
+.quiz-progress-segment.upcoming {
+    background-color: #FAF5EE;
+    box-shadow: inset 0 0 0 2px #C9B49B;
+}
+
+/* Display the question count with consistent digit widths */
+.quiz-progress-count {
+    flex-shrink: 0;
+    min-width: 3.5rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background-color: #3E2415;
+    color: #FFFFFF;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Adjust the quiz layout for smaller screens */
 @media (max-width: 575.98px) {
+
+    /* Fill the screen edge to edge without the card frame */
     .quiz-container {
-        width: calc(100% - 24px);
-        margin: 16px auto;
-        border-radius: 16px;
+        width: 100%;
+        max-width: none;
+        margin: 0 !important;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none !important;
     }
 
+    /* Reduce question spacing and text size on mobile */
     .question-container {
         padding: 20px !important;
         font-size: 1rem;
@@ -105,12 +194,18 @@ body {
         font-size: 1.8rem;
     }
 
+    .quiz-zoom-btn {
+        width: 34px;
+        height: 34px;
+    }
+
     .image-placeholder {
         margin: 0 0 12px 14px;
         border-radius: 12px;
     }
 
-    .quiz-container > section:last-child {
+    /* Reduce spacing around the answer choices */
+    .quiz-container>section:last-child {
         padding: 20px !important;
     }
 
@@ -118,5 +213,18 @@ body {
         min-height: 65px;
         padding: 12px;
         font-size: 1.05rem;
+    }
+}
+
+/* Leave space for the desktop navigation bar */
+body {
+    padding-top: 105px;
+}
+
+/* Leave space for the bottom navigation bar on mobile */
+@media (max-width: 768px) {
+    body {
+        padding-top: 0;
+        padding-bottom: 120px;
     }
 }

@@ -5,9 +5,6 @@
 // Starter code provided for students to use and adapt.
 // Manages the login/signup form behaviour and redirects.
 // -------------------------------------------------------------
-
-import 'bootstrap/dist/css/bootstrap.min.css';
-import 'bootstrap';
 import {
     loginUser,
     signupUser,
@@ -81,6 +78,8 @@ function initAuthUI() {
     loginForm?.addEventListener('submit', async (e) => {
         e.preventDefault();
         hideError();
+        // ?. skips safely if an element is missing, and ?? '' uses an
+        // empty string in that case, so the checks below never crash.
         const email = document.querySelector('#loginEmail')?.value?.trim() ?? '';
         const password = document.querySelector('#loginPassword')?.value ?? '';
         if (!email || !password) {
