@@ -4,8 +4,8 @@
 
 import { db } from "./firebaseConfig.js";
 import { doc, getDoc, setDoc } from "firebase/firestore";
-import { onAuthReady } from "/src/authentication.js";
-import { getTodayDate } from "/src/streak.js";
+import { onAuthReady } from "./authentication.js";
+import { getTodayDate } from "./streak.js";
 
 // Everything after the "?" in the address, including the "?".
 const query = window.location.search; // e.g. "?question=2&answer1=B. Option 2"
