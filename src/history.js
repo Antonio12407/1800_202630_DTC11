@@ -1,9 +1,8 @@
-// src/history.js
 // Runs on history.html. Loads the logged-in user's completed
 // quizzes from Firestore and lists them, newest first.
 
-import { onAuthReady } from "/src/authentication.js";
-import { getQuizHistory } from "/src/quizHistory.js";
+import { onAuthReady } from "./authentication.js";
+import { getQuizHistory } from "./quizHistory.js";
 
 // The list of quiz cards, and the line used for "Loading..." / errors.
 const listEl = document.getElementById("history-list");
@@ -98,7 +97,6 @@ onAuthReady(async function (user) {
     });
   } catch (error) {
     console.error("Could not load quiz history:", error);
-    statusEl.textContent =
-      "Could not load your quiz history. Please refresh and try again.";
+    statusEl.textContent = "Could not load your quiz history. Please refresh and try again.";
   }
 });
