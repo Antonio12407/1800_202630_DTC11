@@ -41,7 +41,7 @@
 
 .badge-description {
     font-size: 0.8rem;
-    color: #5c4a3d;
+    color: #5C4A3D;
 }
 
 .badge-status {
@@ -52,10 +52,10 @@
 }
 
 .badge-item.earned .badge-status {
-    color: #1f6b3a;
+    color: #1F6B3A;
 }
 
 .badge-item.locked .badge-status,
 .badge-item.locked .badge-name {
-    color: #5c4a3d;
+    color: #5C4A3D;
 }
