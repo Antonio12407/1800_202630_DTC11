@@ -1,4 +1,3 @@
-
 // src/shareResults.js
 // -------------------------------------------------------------
 // Copies quiz results to the clipboard and displays a popup.
